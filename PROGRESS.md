@@ -68,6 +68,17 @@
 
 **Open items (next session):** chroma-key artifacts on complex photos (sandwich interior speckling — proper segmentation would fix); nutrition row is static per-product; modifier cards not product-aware; DRINKIT_ROUTE=Menu harness quirk (real default launch fine); fonts still template defaults; Figma community file still available for exact geometry if duplicated by the user.
 
+## Phase 3 — Product card + customize merge (2026-07-12, session 4)
+
+**One product surface, two states.** Executed [docs/superpowers/plans/2026-07-12-phase3-product-card.md](docs/superpowers/plans/2026-07-12-phase3-product-card.md) (5 tasks):
+
+- **Core**: `ProductDef.SceneTint` (per-product page tint for the 13 products without photo scenes); **`Cart` moved into `DrinkItClone.Core`** (pure logic, now unit-tested) with `CartItem.Modifiers` and merge-by-name+size+modifier-set. **30 tests green.**
+- **Product page**: chrome now derives from the catalog — scene products keep the baked raspberry look (top gradient + warm bands), tint products get a clean per-product color page; **food products hide the M/L pill** (full-width add pill); the price pill shows a running total (size + selected modifiers); "Ingredients ⌄" opens a **bottom sheet** with the product's ingredients (from JSON) instead of navigating away.
+- **Customize is a state, not a page**: tapping a modifier card opens the customize grid (ported into [DrinkitProductPage.Customize.cs](DrinkItClone/DrinkItClone/Presentation/DrinkitProductPage.Customize.cs)) over the dimmed scene, with steppers, live pricing, ← back and ✕ closing the state first. **CustomizePage + its route are deleted.** Add-to-cart carries size + modifier names into the cart line (rendering them there is Phase 4).
+- **`Ui.Asset`**: all catalog image lookups now go through one helper — the designated seam for Hasan's planned MAUI port with API-served images (Core is already a plain portable classlib).
+- **Harness**: `DRINKIT_CUSTOMIZE=1` opens the customize state for deterministic captures; `DRINKIT_ROUTE=Customize` retired with the page.
+- **Exit gate**: 30/30 tests, build 0 errors, autowalk green (custom add 19.65 = M 17.5 + vanilla 2.15, now with a real modifier line), literal sweep clean. Captures: `phase3-product-raspberry.png` (identical to Phase-1 look), `phase3-product-sandwich.png` (tint page, no size pill), `phase3-customize-state.png`.
+
 ## Phase 2 — Home feed (2026-07-11, session 3)
 
 **The home screen is now Drinkit's real information architecture.** Executed [docs/superpowers/plans/2026-07-11-phase2-home-feed.md](docs/superpowers/plans/2026-07-11-phase2-home-feed.md) (5 tasks, 5 commits):
