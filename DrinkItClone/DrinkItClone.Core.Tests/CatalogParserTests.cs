@@ -109,4 +109,92 @@ public class CatalogParserTests
         var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(json));
         Assert.Contains("snack", ex.Message);
     }
+
+    private static System.Text.Json.Nodes.JsonNode WithFeed(string feedJson, string? extraTopLevel = null)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(MinimalValid)!;
+        node["feed"] = System.Text.Json.Nodes.JsonNode.Parse(feedJson);
+        if (extraTopLevel is not null)
+        {
+            var extra = System.Text.Json.Nodes.JsonNode.Parse(extraTopLevel)!.AsObject();
+            foreach (var (k, v) in extra.ToList()) { extra.Remove(k); node[k] = v; }
+        }
+        return node;
+    }
+
+    [Fact]
+    public void Parse_FeedWithUnknownSectionType_Throws()
+    {
+        var node = WithFeed("""[ { "type": "carousel3d" } ]""");
+        var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(node.ToJsonString()));
+        Assert.Contains("carousel3d", ex.Message);
+    }
+
+    [Fact]
+    public void Parse_FeedProductSectionWithUnknownProduct_Throws()
+    {
+        var node = WithFeed("""[ { "type": "productCarousel", "title": "t", "productIds": ["ghost"] } ]""");
+        var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(node.ToJsonString()));
+        Assert.Contains("ghost", ex.Message);
+    }
+
+    [Fact]
+    public void Parse_FeedProductSectionWithNoProducts_Throws()
+    {
+        var node = WithFeed("""[ { "type": "bigCards", "title": "t" } ]""");
+        var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(node.ToJsonString()));
+        Assert.Contains("bigCards", ex.Message);
+    }
+
+    [Fact]
+    public void Parse_FeedPromosSectionWithoutPromos_Throws()
+    {
+        var node = WithFeed("""[ { "type": "promos" } ]""");
+        var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(node.ToJsonString()));
+        Assert.Contains("promos", ex.Message);
+    }
+
+    [Fact]
+    public void Parse_FeedLoyaltySectionWithoutLoyalty_Throws()
+    {
+        var node = WithFeed("""[ { "type": "loyalty" } ]""");
+        var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(node.ToJsonString()));
+        Assert.Contains("loyalty", ex.Message);
+    }
+
+    [Fact]
+    public void Parse_FeedGiftSectionWithoutGift_Throws()
+    {
+        var node = WithFeed("""[ { "type": "gift" } ]""");
+        var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(node.ToJsonString()));
+        Assert.Contains("gift", ex.Message);
+    }
+
+    [Fact]
+    public void Parse_ValidFeed_Succeeds()
+    {
+        var node = WithFeed(
+            """
+            [
+              { "type": "promos" },
+              { "type": "loyalty" },
+              { "type": "gift" },
+              { "type": "productCarousel", "title": "usual?", "productIds": ["latte"] }
+            ]
+            """,
+            """
+            {
+              "hero": { "title": "Warm", "linkText": "More", "image": null },
+              "promos": [ { "id": "p1", "title": "Promo", "cta": "Apply", "image": null } ],
+              "loyalty": { "title": "kitbox", "daysLeft": 29, "remaining": 23.96, "target": 50 },
+              "gift": { "title": "pay it forward", "cardTitle": "Gift for a friend", "subtitle": "s", "cta": "Give a gift", "image": null }
+            }
+            """);
+        var cat = CatalogParser.Parse(node.ToJsonString());
+        Assert.Equal(4, cat.Feed.Count);
+        Assert.Equal("Warm", cat.Hero!.Title);
+        Assert.Single(cat.Promos);
+        Assert.Equal(29, cat.Loyalty!.DaysLeft);
+        Assert.Equal("Give a gift", cat.Gift!.Cta);
+    }
 }

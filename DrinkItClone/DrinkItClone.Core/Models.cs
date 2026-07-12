@@ -58,6 +58,47 @@ public sealed class OrderStatusDef
     public int Points { get; init; }
 }
 
+public sealed class HeroDef
+{
+    public string Title { get; init; } = "";
+    public string LinkText { get; init; } = "";
+    public string? Image { get; init; }
+}
+
+public sealed class PromoDef
+{
+    public string Id { get; init; } = "";
+    public string Title { get; init; } = "";
+    public string Cta { get; init; } = "";
+    public string? Image { get; init; }
+    /// <summary>Optional card background (hex).</summary>
+    public string? Tint { get; init; }
+}
+
+public sealed class LoyaltyDef
+{
+    public string Title { get; init; } = "";
+    public int DaysLeft { get; init; }
+    public decimal Remaining { get; init; }
+    public decimal Target { get; init; }
+}
+
+public sealed class GiftDef
+{
+    public string Title { get; init; } = "";
+    public string CardTitle { get; init; } = "";
+    public string Subtitle { get; init; } = "";
+    public string Cta { get; init; } = "";
+    public string? Image { get; init; }
+}
+
+public sealed class FeedSectionDef
+{
+    public string Type { get; init; } = "";
+    public string? Title { get; init; }
+    public IReadOnlyList<string> ProductIds { get; init; } = [];
+}
+
 public sealed class CatalogData
 {
     public StoreDef Store { get; init; } = new();
@@ -65,6 +106,11 @@ public sealed class CatalogData
     public IReadOnlyList<ModifierDef> Modifiers { get; init; } = [];
     public IReadOnlyList<ProductDef> Products { get; init; } = [];
     public OrderStatusDef OrderStatus { get; init; } = new();
+    public HeroDef? Hero { get; init; }
+    public IReadOnlyList<PromoDef> Promos { get; init; } = [];
+    public LoyaltyDef? Loyalty { get; init; }
+    public GiftDef? Gift { get; init; }
+    public IReadOnlyList<FeedSectionDef> Feed { get; init; } = [];
 }
 
 public sealed class CatalogFormatException(string message) : Exception(message);

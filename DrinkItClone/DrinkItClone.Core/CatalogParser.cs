@@ -58,6 +58,27 @@ public static class CatalogParser
                 errors.Add($"{label}: unknown modifier reference '{m}'.");
         }
 
+        var productIds = data.Products.Select(p => p.Id).ToHashSet();
+        var productSectionTypes = new HashSet<string> { "productCarousel", "compactList", "bigCards" };
+        var knownSectionTypes = new HashSet<string> { "promos", "loyalty", "gift", "productCarousel", "compactList", "bigCards" };
+        foreach (var s in data.Feed)
+        {
+            if (!knownSectionTypes.Contains(s.Type))
+            {
+                errors.Add($"feed: unknown section type '{s.Type}'.");
+                continue;
+            }
+            if (productSectionTypes.Contains(s.Type))
+            {
+                if (s.ProductIds.Count == 0) errors.Add($"feed: '{s.Type}' section needs at least one productId.");
+                foreach (var id in s.ProductIds.Where(id => !productIds.Contains(id)))
+                    errors.Add($"feed: section '{s.Type}' references unknown product '{id}'.");
+            }
+            if (s.Type == "promos" && data.Promos.Count == 0) errors.Add("feed: promos section present but no promos defined.");
+            if (s.Type == "loyalty" && data.Loyalty is null) errors.Add("feed: loyalty section present but no loyalty object defined.");
+            if (s.Type == "gift" && data.Gift is null) errors.Add("feed: gift section present but no gift object defined.");
+        }
+
         if (errors.Count > 0)
             throw new CatalogFormatException("Catalog validation failed:\n- " + string.Join("\n- ", errors));
 
