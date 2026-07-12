@@ -128,6 +128,12 @@ public partial class App : Application
                 MainWindow.AppWindow?.Resize(new Windows.Graphics.SizeInt32 { Width = w, Height = h });
                 Services.Flow.Log("App", "WindowSize", "resized",
                     $"requested={w}x{h} appWindow={MainWindow.AppWindow?.Size.Width}x{MainWindow.AppWindow?.Size.Height}");
+                // static pages don't repaint the newly exposed region on their own — force a relayout
+                if (MainWindow.Content is FrameworkElement root)
+                {
+                    root.InvalidateMeasure();
+                    root.UpdateLayout();
+                }
             }
         }
         ApplyPhoneWindowSize();

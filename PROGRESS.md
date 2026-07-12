@@ -68,6 +68,17 @@
 
 **Open items (next session):** chroma-key artifacts on complex photos (sandwich interior speckling — proper segmentation would fix); nutrition row is static per-product; modifier cards not product-aware; DRINKIT_ROUTE=Menu harness quirk (real default launch fine); fonts still template defaults; Figma community file still available for exact geometry if duplicated by the user.
 
+## Phase 1 — JSON catalog (2026-07-11, session 3)
+
+**The app now runs 100% from data.** Executed [docs/superpowers/plans/2026-07-11-phase1-json-catalog.md](docs/superpowers/plans/2026-07-11-phase1-json-catalog.md) end-to-end (9 tasks, 9 commits; repo git-initialized this session):
+
+- **`DrinkItClone.Core`** (plain net10.0 classlib): catalog models, validating `CatalogParser` (fail-fast `CatalogFormatException` with named offenders), `EmbeddedCatalog` loader, and **`Data/catalog.json`** — the single source of truth: store info, 4 categories, 13 modifiers (incl. per-card `tint`), **14 products** (6 legacy + 8 new from the Figma showcase EN row: matcha latte, babyccino *(out-of-stock demo)*, tea-tonic, drip-box, croissant, three-cheese sandwich, chicken bowl, panini), per-product nutrition/sizes/ml/ingredients/modifier links, `orderStatus` content.
+- **`DrinkItClone.Core.Tests`**: 15 xunit tests (9 parser validation + 6 real-catalog contract tests). All green.
+- **App rewired**: `Services.Catalog` is now an adapter over Core (`PriceOf`/`SizeOf`/`Modifier`/`DisplayImage`); Menu (chips, grid, store name, placeholder tiles for missing assets, out-of-stock cards at 45% opacity with blocked tap), Product page (nutrition, modifier cards, sizes/ml, prices), Customize (ingredient grid, base+modifier pricing), App seed/autowalk, Stores, OrderStatus — zero content literals left in XAML/C# (grep gate green; brand wordmark/status-bar/UI copy exempt by design).
+- **Exit gate:** 15/15 tests, app build 0 errors, autowalk fully green (all navs OK, custom-add total 19.65 derived from catalog), fresh captures `phase1-*.png` — identical to `live-*.png` baselines except three intended content improvements: new products appear with placeholder tiles, non-raspberry products show their own nutrition, food products show no modifier cards.
+- **Infra fixes this phase:** window resize now forces a relayout (static pages left an unpainted band in captures); capture settle time bumped to ~14s (deferred DPI resize races the first paint).
+- **Known Phase-3 items (unchanged by design):** M/L pill still shows on food products; menu tile for products without assets uses ☕ placeholder until Phase 6 asset pass.
+
 ## V2 planning + capture-infra fix (2026-07-11, session 3)
 
 **Real-app reference unlocked:** the user duplicated the Drinkit Figma showcase (`paMessHzSOpK0jwrzFhgr8`); walked it via browser (design view + prototype player). Both **iOS Light RU and EN** rows exist (Main feed, Product Card ×2, Cart) plus a dark-theme slide. Key architectural finding: the real home is a personalized sectioned feed (store header, campaign hero, text tabs, promos/loyalty/"your usual?"/gift/order-again with out-of-stock/worth-a-shot/new-for-you), not a product grid. Full gap analysis + 6-phase plan in [docs/superpowers/specs/2026-07-11-drinkit-v2-design.md](docs/superpowers/specs/2026-07-11-drinkit-v2-design.md) (user-confirmed: full feed rebuild, English content, JSON asset catalog, home-first order). **Figma MCP hit the Starter-plan rate cap** — geometry work goes through the browser until it resets.
