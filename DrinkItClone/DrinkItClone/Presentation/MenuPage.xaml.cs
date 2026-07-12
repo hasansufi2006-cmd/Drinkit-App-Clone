@@ -1,3 +1,4 @@
+using DrinkItClone.Core;
 using DrinkItClone.Services;
 using Microsoft.UI;
 using Microsoft.UI.Xaml.Input;
@@ -18,6 +19,7 @@ public sealed partial class MenuPage : Page
         {
             Cart.Changed += UpdateCartPill;
             UpdateCartPill();
+            StoreNameText.Text = Catalog.Data.Store.Name;
             BuildChips();
             BuildGrid();
             Ui.AnimateEntrance((FrameworkElement)Content);
@@ -67,7 +69,7 @@ public sealed partial class MenuPage : Page
     private void BuildGrid()
     {
         ProductGrid.Children.Clear();
-        var items = Catalog.Products.Where(p => p.Category == _category).ToList();
+        var items = Catalog.Products.Where(p => p.Categories.Contains(_category)).ToList();
         if (items.Count == 0)
         {
             var empty = new TextBlock
@@ -90,17 +92,27 @@ public sealed partial class MenuPage : Page
         }
     }
 
-    private Border BuildCard(Product p)
+    private Border BuildCard(ProductDef p)
     {
+        var displayImage = Catalog.DisplayImage(p);
         var imageHost = new Border
         {
             CornerRadius = new CornerRadius(20, 20, 0, 0), Height = 130,
-            Child = new Image
-            {
-                Source = new BitmapImage(new Uri($"ms-appx:///Assets/{p.Image}")),
-                Stretch = p.HasHeroScene ? Stretch.UniformToFill : Stretch.Uniform,
-                Margin = p.HasHeroScene ? new Thickness(0) : new Thickness(16),
-            },
+            Background = displayImage is null
+                ? new SolidColorBrush(Color.FromArgb(255, 226, 232, 242))
+                : null,
+            Child = displayImage is null
+                ? new TextBlock
+                {
+                    Text = "☕", FontSize = 34,
+                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                }
+                : new Image
+                {
+                    Source = new BitmapImage(new Uri($"ms-appx:///Assets/{displayImage}")),
+                    Stretch = Catalog.HasHeroScene(p) ? Stretch.UniformToFill : Stretch.Uniform,
+                    Margin = Catalog.HasHeroScene(p) ? new Thickness(0) : new Thickness(16),
+                },
         };
         var info = new StackPanel { Padding = new Thickness(12, 10, 12, 12), Spacing = 6 };
         info.Children.Add(new TextBlock
@@ -114,7 +126,7 @@ public sealed partial class MenuPage : Page
             Padding = new Thickness(10, 5, 10, 5), HorizontalAlignment = HorizontalAlignment.Left,
             Child = new TextBlock
             {
-                Text = p.Price.ToString("0.0"), FontSize = 13,
+                Text = p.Sizes[0].Price.ToString("0.0"), FontSize = 13,
                 FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                 Foreground = new SolidColorBrush(Color.FromArgb(255, 31, 71, 215)),
             },
@@ -128,11 +140,17 @@ public sealed partial class MenuPage : Page
         {
             Background = new SolidColorBrush(Color.FromArgb(255, 241, 244, 249)),
             CornerRadius = new CornerRadius(20), Child = stack,
+            Opacity = p.Available ? 1.0 : 0.45,
         };
         card.Tapped += (_, _) =>
         {
+            if (!p.Available)
+            {
+                Flow.Log(nameof(MenuPage), $"product:{p.Id}", "blocked", "unavailable");
+                return;
+            }
             Catalog.Selected = p;
-            Flow.Navigate(this, $"product:{p.Name}", "DrinkitProduct", $"price={p.Price:0.0}");
+            Flow.Navigate(this, $"product:{p.Id}", "DrinkitProduct", $"price={p.Sizes[0].Price:0.0}");
         };
         Ui.PressFeedback(card);
         return card;
