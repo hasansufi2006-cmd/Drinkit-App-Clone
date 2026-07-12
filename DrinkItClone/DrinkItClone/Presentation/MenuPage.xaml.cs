@@ -29,6 +29,15 @@ public sealed partial class MenuPage : Page
             Ui.PressFeedback(CartPill, StoreSelector);
             Flow.RootNavigator = this.Navigator();
             Flow.Log(nameof(MenuPage), "page", "loaded");
+            // capture harness: DRINKIT_SCROLL=<px> scrolls the feed for deterministic screenshots
+            if (int.TryParse(Environment.GetEnvironmentVariable("DRINKIT_SCROLL"), out var scrollTo))
+            {
+                _ = DispatcherQueue.TryEnqueue(async () =>
+                {
+                    await Task.Delay(1200);
+                    FeedScroll.ChangeView(null, scrollTo, null, disableAnimation: true);
+                });
+            }
         };
         Unloaded += (_, _) => Cart.Changed -= UpdateCartPill;
     }
@@ -204,9 +213,4 @@ public sealed partial class MenuPage : Page
 
     private void OnReferTapped(object sender, TappedRoutedEventArgs e)
         => Flow.Navigate(this, "gift-cta", "Refer");
-
-    private void BuildFeed()
-    {
-        FeedHost.Children.Clear(); // sections arrive in Task 4 (MenuPage.Feed.cs)
-    }
 }
