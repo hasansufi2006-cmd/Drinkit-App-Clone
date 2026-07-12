@@ -11,10 +11,14 @@ public sealed partial class DrinkitProductPage : Page
 {
     private bool _isFavorite;
     private string _size = "M";
+    private readonly Dictionary<string, int> _modifiers = new(); // modifier id -> qty
 
     private ProductDef Current => Catalog.Selected;
 
-    private decimal Price => Catalog.PriceOf(Current, _size);
+    private decimal RunningTotal =>
+        Catalog.PriceOf(Current, _size) + _modifiers.Sum(kv => Catalog.Modifier(kv.Key).Price * kv.Value);
+
+    private void RefreshPrice() => AddPriceText.Text = $"+  {RunningTotal:0.0#}";
 
     public DrinkitProductPage()
     {
@@ -41,13 +45,36 @@ public sealed partial class DrinkitProductPage : Page
         base.OnNavigatedTo(e);
         ApplyProduct();
         Flow.Log(nameof(DrinkitProductPage), "page", "shown", $"product={Current.Name}");
+        // capture harness: DRINKIT_CUSTOMIZE=1 opens the customize state for deterministic screenshots
+        if (Environment.GetEnvironmentVariable("DRINKIT_CUSTOMIZE") == "1")
+        {
+            _ = DispatcherQueue.TryEnqueue(async () =>
+            {
+                await Task.Delay(1200);
+                OpenCustomize("vanilla");
+            });
+        }
     }
 
     private void ApplyProduct()
     {
+        _modifiers.Clear();
+        CloseCustomize();
+        SheetOverlay.Visibility = Visibility.Collapsed;
+
         TitleText.Text = Current.Name;
         var image = Catalog.DisplayImage(Current);
         var scene = Catalog.HasHeroScene(Current);
+
+        var tint = Current.SceneTint ?? "#4E5930";
+        PageRoot.Background = new SolidColorBrush(ParseHex(tint));
+        TopGradient.Visibility = scene ? Visibility.Visible : Visibility.Collapsed;
+        ModifierBand.Visibility = scene ? Visibility.Visible : Visibility.Collapsed;
+        BottomBand.Visibility = scene ? Visibility.Visible : Visibility.Collapsed;
+
+        // food hides the size selector; the add pill takes the full row
+        SizePill.Visibility = Current.Kind == "food" ? Visibility.Collapsed : Visibility.Visible;
+
         HeroImage.Source = image is null ? null
             : Ui.Asset(image);
         HeroImage.Stretch = scene ? Stretch.UniformToFill : Stretch.Uniform;
@@ -68,7 +95,7 @@ public sealed partial class DrinkitProductPage : Page
         SizeMLabel.Text = "M";
         SizeMSub.Text = FormatMl(Catalog.SizeOf(Current, "M"));
         SizeLLabel.Text = "L";
-        AddPriceText.Text = $"+  {Price:0.0}";
+        RefreshPrice();
     }
 
     private static string FormatMl(SizeDef s) => s.Ml is int ml ? $"{ml} ml" : "";
@@ -108,20 +135,42 @@ public sealed partial class DrinkitProductPage : Page
                 Text = m.Name, Foreground = new SolidColorBrush(Colors.White), FontSize = 12.5,
                 TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, LineHeight = 15,
             });
-            ModifierCards.Children.Add(new Border
+            var cardBorder = new Border
             {
                 Width = 103, Height = 115, CornerRadius = new CornerRadius(16),
                 Background = new SolidColorBrush(m.Tint is null ? Color.FromArgb(66, 255, 255, 255) : ParseHex(m.Tint)),
                 Child = panel,
-            });
+            };
+            var modifierId = id;
+            cardBorder.Tapped += (_, _) => OpenCustomize(modifierId);
+            Ui.PressFeedback(cardBorder);
+            ModifierCards.Children.Add(cardBorder);
         }
     }
 
     private void OnCloseTapped(object sender, TappedRoutedEventArgs e)
-        => Flow.Navigate(this, "close-x", "-");
+    {
+        if (_customizeOpen)
+        {
+            CloseCustomize();
+            Flow.Log(nameof(DrinkitProductPage), "close-x", "close-customize");
+            return;
+        }
+        Flow.Navigate(this, "close-x", "-");
+    }
 
     private void OnIngredientsTapped(object sender, TappedRoutedEventArgs e)
-        => Flow.Navigate(this, "ingredients-chip", "Customize");
+    {
+        SheetBody.Text = Current.Ingredients ?? "";
+        SheetOverlay.Visibility = Visibility.Visible;
+        Flow.Log(nameof(DrinkitProductPage), "ingredients-chip", "open-sheet");
+    }
+
+    private void OnSheetDismiss(object sender, TappedRoutedEventArgs e)
+    {
+        SheetOverlay.Visibility = Visibility.Collapsed;
+        Flow.Log(nameof(DrinkitProductPage), "ingredients-sheet", "dismiss");
+    }
 
     private void OnSizeMTapped(object sender, TappedRoutedEventArgs e)
     {
@@ -141,15 +190,17 @@ public sealed partial class DrinkitProductPage : Page
         SizeMLabel.Text = size;
         SizeMSub.Text = FormatMl(Catalog.SizeOf(Current, size));
         SizeLLabel.Text = size == "M" ? "L" : "M";
-        AddPriceText.Text = $"+  {Price:0.0}";
-        Flow.Log(nameof(DrinkitProductPage), "size-selector", "select", $"size={size} price={Price:0.0}");
+        RefreshPrice();
+        Flow.Log(nameof(DrinkitProductPage), "size-selector", "select", $"size={size} price={RunningTotal:0.0#}");
     }
 
     private void OnAddTapped(object sender, TappedRoutedEventArgs e)
     {
-        Cart.Add(Current.Name, _size, Price, Catalog.DisplayImage(Current) ?? "");
+        var modifierNames = _modifiers.SelectMany(kv => Enumerable.Repeat(Catalog.Modifier(kv.Key).Name, kv.Value)).ToList();
+        var size = Current.Kind == "food" ? "—" : _size;
+        Cart.Add(Current.Name, size, RunningTotal, Catalog.DisplayImage(Current) ?? "", modifierNames);
         Flow.Log(nameof(DrinkitProductPage), "add-pill", "add-to-cart",
-            $"product={Current.Name} size={_size} price={Price:0.0} cartTotal={Cart.Total:0.0#}");
+            $"product={Current.Name} size={size} mods={_modifiers.Count} price={RunningTotal:0.0#} cartTotal={Cart.Total:0.0#}");
         Flow.Navigate(this, "add-pill", "CartPage");
     }
 }

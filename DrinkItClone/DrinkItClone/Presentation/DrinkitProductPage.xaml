@@ -4,7 +4,7 @@
       Background="#1E2012">
 
   <!-- Geometry derived from docs/reference/drinkit/ref-product-detail.png (768x1680), logical = ref/2 -->
-  <Grid Background="#4E5930">
+  <Grid x:Name="PageRoot" Background="#4E5930">
 
     <Grid.RowDefinitions>
       <RowDefinition Height="24" />
@@ -24,7 +24,7 @@
     </Grid.RowDefinitions>
 
     <!-- exact top gradient: chrome-free strip sampled from the reference's left edge -->
-    <Image Grid.Row="0" Grid.RowSpan="4" Source="ms-appx:///Assets/drinkit_topgradient.png"
+    <Image x:Name="TopGradient" Grid.Row="0" Grid.RowSpan="4" Source="ms-appx:///Assets/drinkit_topgradient.png"
            Stretch="Fill" />
 
     <!-- clean hero photo band (no baked chrome) -->
@@ -32,7 +32,7 @@
            Stretch="UniformToFill" />
 
     <!-- warm cake tones behind the modifier cards -->
-    <Rectangle Grid.Row="5">
+    <Rectangle x:Name="ModifierBand" Grid.Row="5">
       <Rectangle.Fill>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
           <GradientStop Color="#8A7354" Offset="0" />
@@ -43,7 +43,7 @@
     </Rectangle>
 
     <!-- dark cake shadow behind the bottom bar -->
-    <Rectangle Grid.Row="6">
+    <Rectangle x:Name="BottomBand" Grid.Row="6">
       <Rectangle.Fill>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
           <GradientStop Color="#5A3A2A" Offset="0" />
@@ -138,7 +138,7 @@
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
       <!-- size selector pill: whole pill toggles size (no dead zones) -->
-      <Border Grid.Column="0" Height="76" CornerRadius="38" Background="#73433731"
+      <Border x:Name="SizePill" Grid.Column="0" Height="76" CornerRadius="38" Background="#73433731"
               Padding="0,0,10,0" Margin="-15,24,0,0" VerticalAlignment="Top" Tapped="OnSizeLTapped">
         <StackPanel Orientation="Horizontal" Spacing="48">
           <Border x:Name="SizeMCircle" Width="76" Height="76" CornerRadius="38" Background="White" Tapped="OnSizeMTapped">
@@ -158,6 +158,20 @@
               Margin="40,24,-30,0" VerticalAlignment="Top" Tapped="OnAddTapped">
         <TextBlock x:Name="AddPriceText" Foreground="White" FontSize="26" FontWeight="SemiBold"
                    HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,26,0" />
+      </Border>
+    </Grid>
+
+    <!-- customize state host (built in DrinkitProductPage.Customize.cs); covers hero + modifier rows -->
+    <Grid x:Name="CustomizeHost" Grid.Row="2" Grid.RowSpan="4" Visibility="Collapsed" />
+
+    <!-- ingredients bottom sheet -->
+    <Grid x:Name="SheetOverlay" Grid.RowSpan="7" Background="#66000000" Visibility="Collapsed" Tapped="OnSheetDismiss">
+      <Border Background="White" CornerRadius="24,24,0,0" VerticalAlignment="Bottom" Padding="22,18,22,34">
+        <StackPanel Spacing="10">
+          <Border Width="44" Height="4" CornerRadius="2" Background="#D9DEE7" HorizontalAlignment="Center" />
+          <TextBlock Text="Ingredients" FontSize="18" FontWeight="SemiBold" Foreground="#1E1E1E" />
+          <TextBlock x:Name="SheetBody" FontSize="14" TextWrapping="Wrap" Foreground="#5A6272" LineHeight="21" />
+        </StackPanel>
       </Border>
     </Grid>
   </Grid>
