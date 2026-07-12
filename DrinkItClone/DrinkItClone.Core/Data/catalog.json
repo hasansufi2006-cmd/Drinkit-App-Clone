@@ -1,1 +1,173 @@
-{}
+{
+  "store": {
+    "name": "West Hollywood",
+    "address": "8424 Santa Monica Blvd, Suite C",
+    "openUntil": "22:00",
+    "note": "Suite C, ground floor. Free entrance",
+    "prepMinutes": 5
+  },
+  "categories": ["Coffee", "Not coffee", "Food", "Desserts"],
+  "modifiers": [
+    { "id": "raspberry-topping",     "name": "Raspberry topping",  "price": 0.5,  "icon": "drinkit_ic_raspberry.png" },
+    { "id": "cheese-foam",           "name": "Cheese foam",        "price": 0.6,  "icon": "drinkit_ic_cheesefoam.png" },
+    { "id": "espresso-drinkit-shot", "name": "Espresso Drinkit",   "price": 0.8,  "icon": "drinkit_ic_espresso.png" },
+    { "id": "healthy-all-in-one",    "name": "Healthy all in one", "price": 0,    "icon": null },
+    { "id": "raspberry",             "name": "Raspberry",          "price": 0.15, "icon": "drinkit_ic_raspberry.png" },
+    { "id": "vanilla",               "name": "Vanilla",            "price": 2.15, "icon": "drinkit_ic_vanilla.png" },
+    { "id": "coconut",               "name": "Coconut",            "price": 2.15, "icon": "drinkit_ic_coconut.png" },
+    { "id": "chestnut",              "name": "Chestnut",           "price": 2.15, "icon": "drinkit_ic_chestnut.png" },
+    { "id": "pistachio",             "name": "Pistachio",          "price": 2.15, "icon": "drinkit_ic_pistachio.png" },
+    { "id": "caramel",               "name": "Caramel",            "price": 2.15, "icon": "drinkit_ic_caramel.png" },
+    { "id": "toppings",              "name": "Toppings",           "price": 0,    "icon": null },
+    { "id": "vanilla-syrup",         "name": "Vanilla Syrup",      "price": 0.15, "icon": "drinkit_ic_vanillasyrup.png" },
+    { "id": "gingerbread",           "name": "Gingerbread",        "price": 0.15, "icon": null }
+  ],
+  "products": [
+    {
+      "id": "raspberry-latte", "name": "Raspberry Latte with Cheese Foam", "kind": "drink",
+      "categories": ["Coffee"],
+      "sizes": [ { "id": "M", "ml": 350, "price": 17.5 }, { "id": "L", "ml": 450, "price": 21.0 } ],
+      "nutrition": { "caffeineMg": 100, "kcal": 395, "proteinG": 11.1, "fatsG": 27.4, "carbsG": 22.7 },
+      "ingredients": "milk, espresso, raspberry puree, cheese foam",
+      "tileImage": "drinkit_hero.png", "sceneImage": "drinkit_hero.png",
+      "modifierIds": ["raspberry-topping", "cheese-foam", "espresso-drinkit-shot", "healthy-all-in-one"],
+      "customizeIds": ["raspberry", "vanilla", "coconut", "chestnut", "pistachio", "caramel", "toppings", "vanilla-syrup", "gingerbread"]
+    },
+    {
+      "id": "iced-latte", "name": "Iced Latte", "kind": "drink",
+      "categories": ["Coffee"],
+      "sizes": [ { "id": "M", "ml": 350, "price": 14.0 }, { "id": "L", "ml": 450, "price": 16.5 } ],
+      "nutrition": { "caffeineMg": 120, "kcal": 180, "proteinG": 8.2, "fatsG": 9.5, "carbsG": 14.0 },
+      "ingredients": "milk, espresso, ice",
+      "tileImage": "drinkit_food_latte.png",
+      "modifierIds": ["raspberry-topping", "cheese-foam", "espresso-drinkit-shot", "healthy-all-in-one"],
+      "customizeIds": ["raspberry", "vanilla", "coconut", "chestnut", "pistachio", "caramel", "toppings", "vanilla-syrup", "gingerbread"]
+    },
+    {
+      "id": "espresso-drinkit", "name": "Espresso Drinkit", "kind": "drink",
+      "categories": ["Coffee"],
+      "sizes": [ { "id": "M", "ml": 60, "price": 8.0 }, { "id": "L", "ml": 90, "price": 9.5 } ],
+      "nutrition": { "caffeineMg": 180, "kcal": 25, "proteinG": 1.5, "fatsG": 0.5, "carbsG": 3.0 },
+      "ingredients": "double espresso",
+      "tileImage": "drinkit_ic_espresso.png",
+      "modifierIds": ["healthy-all-in-one"],
+      "customizeIds": ["vanilla", "caramel", "vanilla-syrup"]
+    },
+    {
+      "id": "cheese-foam-latte", "name": "Cheese Foam Latte", "kind": "drink",
+      "categories": ["Coffee"],
+      "sizes": [ { "id": "M", "ml": 350, "price": 16.0 }, { "id": "L", "ml": 450, "price": 19.0 } ],
+      "nutrition": { "caffeineMg": 110, "kcal": 320, "proteinG": 9.8, "fatsG": 18.2, "carbsG": 26.4 },
+      "ingredients": "milk, espresso, cheese foam",
+      "tileImage": "drinkit_ic_cheesefoam.png",
+      "modifierIds": ["raspberry-topping", "espresso-drinkit-shot", "healthy-all-in-one"],
+      "customizeIds": ["raspberry", "vanilla", "coconut", "chestnut", "pistachio", "caramel", "toppings", "vanilla-syrup", "gingerbread"]
+    },
+    {
+      "id": "seeded-sandwich", "name": "Seeded Sandwich", "kind": "food",
+      "categories": ["Food"],
+      "sizes": [ { "id": "STD", "price": 12.5 } ],
+      "nutrition": { "kcal": 420, "proteinG": 18.5, "fatsG": 22.0, "carbsG": 38.0 },
+      "ingredients": "seeded bread, cream cheese, berry jam, cured meat",
+      "tileImage": "drinkit_food_sandwich.png",
+      "modifierIds": [],
+      "customizeIds": []
+    },
+    {
+      "id": "syrniki-jam", "name": "Syrniki with Jam", "kind": "food",
+      "categories": ["Desserts"],
+      "sizes": [ { "id": "STD", "price": 9.0 } ],
+      "nutrition": { "kcal": 350, "proteinG": 16.0, "fatsG": 14.5, "carbsG": 39.0 },
+      "ingredients": "cottage cheese, flour, strawberry jam",
+      "tileImage": "drinkit_food_syrniki.png",
+      "modifierIds": [],
+      "customizeIds": []
+    },
+    {
+      "id": "matcha-latte-raspberry", "name": "Matcha Latte with Raspberry", "kind": "drink",
+      "categories": ["Not coffee"],
+      "sizes": [ { "id": "M", "ml": 350, "price": 15.5 }, { "id": "L", "ml": 450, "price": 18.5 } ],
+      "nutrition": { "caffeineMg": 60, "kcal": 280, "proteinG": 9.0, "fatsG": 12.5, "carbsG": 31.0 },
+      "ingredients": "milk, matcha, raspberry puree",
+      "tileImage": null,
+      "modifierIds": ["raspberry-topping", "healthy-all-in-one"],
+      "customizeIds": ["raspberry", "vanilla", "coconut", "toppings", "vanilla-syrup"],
+      "badges": ["new"]
+    },
+    {
+      "id": "babyccino", "name": "Babyccino", "kind": "drink",
+      "categories": ["Not coffee"],
+      "sizes": [ { "id": "M", "ml": 200, "price": 6.0 } ],
+      "nutrition": { "kcal": 90, "proteinG": 4.5, "fatsG": 5.0, "carbsG": 7.5 },
+      "ingredients": "steamed milk, marshmallows",
+      "tileImage": null,
+      "modifierIds": [],
+      "customizeIds": [],
+      "available": false
+    },
+    {
+      "id": "tea-tonic-spiced-orange", "name": "Spiced Orange Tea-Tonic", "kind": "drink",
+      "categories": ["Not coffee"],
+      "sizes": [ { "id": "M", "ml": 350, "price": 14.5 }, { "id": "L", "ml": 450, "price": 17.0 } ],
+      "nutrition": { "caffeineMg": 40, "kcal": 120, "proteinG": 0.5, "fatsG": 0.0, "carbsG": 29.0 },
+      "ingredients": "black tea, tonic, orange, spices",
+      "tileImage": null,
+      "modifierIds": ["healthy-all-in-one"],
+      "customizeIds": ["vanilla-syrup", "gingerbread"],
+      "badges": ["new"]
+    },
+    {
+      "id": "drip-box-ethiopia", "name": "Drip-Box Ethiopia Chelchele", "kind": "drink",
+      "categories": ["Coffee"],
+      "sizes": [ { "id": "M", "ml": 250, "price": 20.5 } ],
+      "nutrition": { "caffeineMg": 210, "kcal": 5, "proteinG": 0.5, "fatsG": 0.0, "carbsG": 1.0 },
+      "ingredients": "single-origin filter coffee",
+      "tileImage": null,
+      "modifierIds": [],
+      "customizeIds": []
+    },
+    {
+      "id": "classic-croissant", "name": "Classic Croissant", "kind": "food",
+      "categories": ["Desserts"],
+      "sizes": [ { "id": "STD", "price": 8.5 } ],
+      "nutrition": { "kcal": 310, "proteinG": 6.5, "fatsG": 17.0, "carbsG": 32.5 },
+      "ingredients": "butter croissant",
+      "tileImage": null,
+      "modifierIds": [],
+      "customizeIds": []
+    },
+    {
+      "id": "three-cheese-sandwich", "name": "Three Cheese Sandwich with Pastrami", "kind": "food",
+      "categories": ["Food"],
+      "sizes": [ { "id": "STD", "price": 14.0 } ],
+      "nutrition": { "kcal": 450, "proteinG": 21.0, "fatsG": 24.0, "carbsG": 36.0 },
+      "ingredients": "three cheeses, pastrami, grain bread",
+      "tileImage": null,
+      "modifierIds": [],
+      "customizeIds": []
+    },
+    {
+      "id": "chicken-quinoa-bowl", "name": "Bowl with Chicken, Quinoa, and Miso Paste", "kind": "food",
+      "categories": ["Food"],
+      "sizes": [ { "id": "STD", "price": 14.5 } ],
+      "nutrition": { "kcal": 395, "proteinG": 24.0, "fatsG": 14.5, "carbsG": 41.0 },
+      "ingredients": "chicken, quinoa, miso paste, vegetables",
+      "tileImage": null,
+      "modifierIds": [],
+      "customizeIds": [],
+      "badges": ["new"]
+    },
+    {
+      "id": "panini-ham-cheese", "name": "Panini with Ham and Cheese", "kind": "food",
+      "categories": ["Food"],
+      "sizes": [ { "id": "STD", "price": 15.0 } ],
+      "nutrition": { "kcal": 410, "proteinG": 19.0, "fatsG": 18.5, "carbsG": 40.5 },
+      "ingredients": "ham, cheese, panini bread",
+      "tileImage": null,
+      "modifierIds": [],
+      "customizeIds": [],
+      "badges": ["new"]
+    }
+  ],
+  "orderStatus": { "barista": "Barista Maria", "points": 120 }
+}
