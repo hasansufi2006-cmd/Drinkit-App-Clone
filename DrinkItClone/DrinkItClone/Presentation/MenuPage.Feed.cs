@@ -71,7 +71,7 @@ public sealed partial class MenuPage
     private static Image? AssetImage(string? file, double height)
         => file is null ? null : new Image
         {
-            Source = new BitmapImage(new Uri($"ms-appx:///Assets/{file}")),
+            Source = Ui.Asset(file),
             Height = height, Stretch = Stretch.Uniform,
         };
 
@@ -224,7 +224,7 @@ public sealed partial class MenuPage
         {
             imageHost.Children.Add(new Image
             {
-                Source = new BitmapImage(new Uri($"ms-appx:///Assets/{displayImage}")),
+                Source = Ui.Asset(displayImage),
                 Stretch = Stretch.Uniform, Opacity = p.Available ? 1.0 : 0.35,
             });
         }
@@ -313,7 +313,7 @@ public sealed partial class MenuPage
                 Width = 54, Height = 54, CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Colors.White),
                 Child = displayImage is null
                     ? new TextBlock { Text = "☕", FontSize = 22, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
-                    : new Image { Source = new BitmapImage(new Uri($"ms-appx:///Assets/{displayImage}")), Stretch = Stretch.Uniform, Margin = new Thickness(6) },
+                    : new Image { Source = Ui.Asset(displayImage), Stretch = Stretch.Uniform, Margin = new Thickness(6) },
             });
 
             var mid = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2 };
@@ -353,7 +353,7 @@ public sealed partial class MenuPage
                 Background = new SolidColorBrush(Color.FromArgb(255, 226, 232, 242)),
                 Child = displayImage is null
                     ? new TextBlock { Text = "🥣", FontSize = 46, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
-                    : new Image { Source = new BitmapImage(new Uri($"ms-appx:///Assets/{displayImage}")), Stretch = Stretch.UniformToFill },
+                    : new Image { Source = Ui.Asset(displayImage), Stretch = Stretch.UniformToFill },
             });
 
             var info = new Grid { Padding = new Thickness(14, 10, 14, 14) };

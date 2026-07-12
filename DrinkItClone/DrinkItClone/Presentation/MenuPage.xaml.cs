@@ -56,7 +56,7 @@ public sealed partial class MenuPage : Page
         HeroTitleText.Text = hero?.Title ?? "";
         HeroLinkText.Text = hero?.LinkText ?? "";
         HeroImage.Source = hero?.Image is string img
-            ? new BitmapImage(new Uri($"ms-appx:///Assets/{img}"))
+            ? Ui.Asset(img)
             : null;
     }
 
@@ -145,7 +145,7 @@ public sealed partial class MenuPage : Page
                 }
                 : new Image
                 {
-                    Source = new BitmapImage(new Uri($"ms-appx:///Assets/{displayImage}")),
+                    Source = Ui.Asset(displayImage),
                     Stretch = Catalog.HasHeroScene(p) ? Stretch.UniformToFill : Stretch.Uniform,
                     Margin = Catalog.HasHeroScene(p) ? new Thickness(0) : new Thickness(16),
                 },

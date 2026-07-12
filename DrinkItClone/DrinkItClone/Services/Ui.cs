@@ -39,6 +39,13 @@ public static class Ui
         });
     }
 
+    /// <summary>
+    /// Resolves a catalog image name to an ImageSource. Single seam for the planned
+    /// swap from bundled assets to API-served images (keep all catalog lookups going through here).
+    /// </summary>
+    public static Microsoft.UI.Xaml.Media.Imaging.BitmapImage? Asset(string? file)
+        => file is null ? null : new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri($"ms-appx:///Assets/{file}"));
+
     /// <summary>Dim elements while the pointer is down so taps feel responsive.</summary>
     public static void PressFeedback(params UIElement[] elements)
     {

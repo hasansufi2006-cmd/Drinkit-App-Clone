@@ -49,7 +49,7 @@ public sealed partial class DrinkitProductPage : Page
         var image = Catalog.DisplayImage(Current);
         var scene = Catalog.HasHeroScene(Current);
         HeroImage.Source = image is null ? null
-            : new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri($"ms-appx:///Assets/{image}"));
+            : Ui.Asset(image);
         HeroImage.Stretch = scene ? Stretch.UniformToFill : Stretch.Uniform;
         HeroImage.MaxHeight = scene ? double.PositiveInfinity : 260;
         HeroImage.Margin = scene ? new Thickness(0) : new Thickness(48, 24, 48, 24);
@@ -91,7 +91,7 @@ public sealed partial class DrinkitProductPage : Page
             {
                 panel.Children.Add(new Image
                 {
-                    Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri($"ms-appx:///Assets/{m.Icon}")),
+                    Source = Ui.Asset(m.Icon),
                     Height = 46,
                 });
             }
