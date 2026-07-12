@@ -50,14 +50,14 @@
           </Border>
         </StackPanel>
         <StackPanel Spacing="4">
-          <TextBlock Text="West Hollywood" Foreground="#1E1E1E" FontSize="22" HorizontalAlignment="Center" />
-          <TextBlock Text="8424 Santa Monica Blvd, Suite C" Foreground="#1E1E1E" FontSize="14" HorizontalAlignment="Center" />
+          <TextBlock x:Name="StoreNameText" Foreground="#1E1E1E" FontSize="22" HorizontalAlignment="Center" />
+          <TextBlock x:Name="StoreAddressText" Foreground="#1E1E1E" FontSize="14" HorizontalAlignment="Center" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
           <Border Background="#EDF1F6" CornerRadius="18" Padding="14,8">
             <StackPanel Orientation="Horizontal" Spacing="6">
               <TextBlock Text="🕐" FontSize="13" VerticalAlignment="Center" />
-              <TextBlock Text="till 22:00" Foreground="#1E1E1E" FontSize="14" />
+              <TextBlock x:Name="StoreHoursText" Foreground="#1E1E1E" FontSize="14" />
             </StackPanel>
           </Border>
           <Border Background="#EDF1F6" CornerRadius="18" Padding="14,8">
@@ -68,7 +68,7 @@
           </Border>
         </StackPanel>
         <Border Background="#EDF3F1" CornerRadius="16" Padding="14,12">
-          <TextBlock Text="Suite C, ground floor. Free entrance" Foreground="#1E1E1E" FontSize="13" HorizontalAlignment="Center" />
+          <TextBlock x:Name="StoreNoteText" Foreground="#1E1E1E" FontSize="13" HorizontalAlignment="Center" />
         </Border>
         <Border Background="#1F47D7" CornerRadius="28" Height="56" Tapped="OnOrderHereTapped">
           <TextBlock Text="Order here" Foreground="White" FontSize="16" FontWeight="SemiBold"

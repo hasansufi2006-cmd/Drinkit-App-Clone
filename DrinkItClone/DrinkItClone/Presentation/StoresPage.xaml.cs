@@ -10,6 +10,10 @@ public sealed partial class StoresPage : Page
         this.InitializeComponent();
         Loaded += (_, _) =>
         {
+            StoreNameText.Text = Catalog.Data.Store.Name;
+            StoreAddressText.Text = Catalog.Data.Store.Address;
+            StoreHoursText.Text = $"till {Catalog.Data.Store.OpenUntil}";
+            StoreNoteText.Text = Catalog.Data.Store.Note;
             Ui.AnimateEntrance((FrameworkElement)Content);
             Flow.Log(nameof(StoresPage), "page", "loaded");
         };
@@ -25,5 +29,5 @@ public sealed partial class StoresPage : Page
         => Flow.Navigate(this, "close-x", "-");
 
     private void OnOrderHereTapped(object sender, TappedRoutedEventArgs e)
-        => Flow.Navigate(this, "order-here", "/Menu", "store=West Hollywood");
+        => Flow.Navigate(this, "order-here", "/Menu", $"store={Catalog.Data.Store.Name}");
 }

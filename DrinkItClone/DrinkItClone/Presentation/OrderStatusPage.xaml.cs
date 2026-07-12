@@ -10,6 +10,9 @@ public sealed partial class OrderStatusPage : Page
         this.InitializeComponent();
         Loaded += (_, _) =>
         {
+            StatusStoreText.Text = $"🐋 {Catalog.Data.Store.Name}";
+            PointsText.Text = Catalog.Data.OrderStatus.Points.ToString();
+            BaristaText.Text = Catalog.Data.OrderStatus.Barista;
             Ui.AnimateEntrance((FrameworkElement)Content);
             Flow.Log(nameof(OrderStatusPage), "page", "loaded");
         };

@@ -102,8 +102,10 @@ public partial class App : Application
         }
         if (Environment.GetEnvironmentVariable("DRINKIT_SEED") == "1")
         {
-            Services.Cart.Add("Raspberry Latte with Cheese Foam", "M", 17.5m, "drinkit_hero.png");
-            Services.Cart.Add("Syrniki with Jam", "—", 9.0m, "drinkit_food_syrniki.png");
+            var rasp = Services.Catalog.Products.First(p => p.Id == "raspberry-latte");
+            var syrniki = Services.Catalog.Products.First(p => p.Id == "syrniki-jam");
+            Services.Cart.Add(rasp.Name, "M", Services.Catalog.PriceOf(rasp, "M"), Services.Catalog.DisplayImage(rasp) ?? "");
+            Services.Cart.Add(syrniki.Name, "—", Services.Catalog.PriceOf(syrniki, "M"), Services.Catalog.DisplayImage(syrniki) ?? "");
         }
 
         Host = string.IsNullOrEmpty(startRoute)
@@ -201,7 +203,9 @@ public partial class App : Application
         await Go("Menu");
         await Go("DrinkitProduct");
         await Go("Customize");
-        Services.Cart.Add("Raspberry Latte (custom)", "M", 19.65m, "drinkit_hero.png");
+        var walkProduct = Services.Catalog.Products.First(p => p.Id == "raspberry-latte");
+        var walkPrice = Services.Catalog.PriceOf(walkProduct, "M") + Services.Catalog.Modifier("vanilla").Price;
+        Services.Cart.Add($"{walkProduct.Name} (custom)", "M", walkPrice, Services.Catalog.DisplayImage(walkProduct) ?? "");
         Services.Flow.Log("autowalk", "cart", "add", $"total={Services.Cart.Total:0.0#}");
         await Go("CartPage", $"items={Services.Cart.Count}");
         Services.Cart.Clear();
