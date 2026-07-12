@@ -22,6 +22,8 @@ public sealed class ModifierDef
     public string Name { get; init; } = "";
     public decimal Price { get; init; }
     public string? Icon { get; init; }
+    /// <summary>Optional card background (hex, e.g. "#A56C6B") for product-page modifier cards.</summary>
+    public string? Tint { get; init; }
 }
 
 public sealed class ProductDef

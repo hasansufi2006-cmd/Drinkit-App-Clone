@@ -83,9 +83,9 @@
       <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="#2BFFFFFF" VerticalAlignment="Top" Margin="0,8,0,0" Tapped="OnHeartTapped">
         <TextBlock x:Name="HeartIcon" Text="♥" Foreground="#59252525" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
       </Border>
-      <TextBlock x:Name="TitleText" Grid.Column="1" Text="Raspberry Latte&#x0a;with Cheese Foam"
-                 Foreground="White" FontSize="19" TextAlignment="Center"
-                 HorizontalAlignment="Center" VerticalAlignment="Center" LineHeight="25" />
+      <TextBlock x:Name="TitleText" Grid.Column="1"
+                 Foreground="White" FontSize="19" TextAlignment="Center" TextWrapping="Wrap"
+                 MaxWidth="240" HorizontalAlignment="Center" VerticalAlignment="Center" LineHeight="25" />
       <Border Grid.Column="2" Width="34" Height="34" CornerRadius="17" Background="#2BFFFFFF" VerticalAlignment="Top" Margin="0,8,0,0" Tapped="OnCloseTapped">
         <TextBlock Text="✕" Foreground="White" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
       </Border>
@@ -101,23 +101,23 @@
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
       <StackPanel Grid.Column="0" HorizontalAlignment="Center" Spacing="1">
-        <TextBlock Text="100 mg" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock x:Name="NutCaffeine" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
         <TextBlock Text="caffeine" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
       </StackPanel>
       <StackPanel Grid.Column="1" HorizontalAlignment="Center" Spacing="1">
-        <TextBlock Text="395 kcal" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock x:Name="NutKcal" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
         <TextBlock Text="energy" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
       </StackPanel>
       <StackPanel Grid.Column="2" HorizontalAlignment="Center" Spacing="1">
-        <TextBlock Text="11.1 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock x:Name="NutProtein" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
         <TextBlock Text="protein" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
       </StackPanel>
       <StackPanel Grid.Column="3" HorizontalAlignment="Center" Spacing="1">
-        <TextBlock Text="27.4 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock x:Name="NutFats" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
         <TextBlock Text="fats" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
       </StackPanel>
       <StackPanel Grid.Column="4" HorizontalAlignment="Center" Spacing="1">
-        <TextBlock Text="22.7 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock x:Name="NutCarbs" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
         <TextBlock Text="carbs" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
       </StackPanel>
     </Grid>
@@ -128,33 +128,8 @@
       <TextBlock Text="Ingredients ⌄" Foreground="White" FontSize="13" />
     </Border>
 
-    <!-- modifier cards: card fill matches each icon tile's own background for a seamless look -->
-    <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="5" Padding="6,4,0,14">
-      <Border Width="103" Height="115" CornerRadius="16" Background="#A56C6B">
-        <StackPanel VerticalAlignment="Center" Spacing="5">
-          <Image Source="ms-appx:///Assets/drinkit_ic_raspberry.png" Height="46" />
-          <TextBlock Text="Raspberry&#x0a;topping" Foreground="White" FontSize="12.5" TextAlignment="Center" LineHeight="15" />
-        </StackPanel>
-      </Border>
-      <Border Width="103" Height="115" CornerRadius="16" Background="#92474D">
-        <StackPanel VerticalAlignment="Center" Spacing="5">
-          <Image Source="ms-appx:///Assets/drinkit_ic_cheesefoam.png" Height="46" />
-          <TextBlock Text="Cheese foam" Foreground="White" FontSize="12.5" TextAlignment="Center" />
-        </StackPanel>
-      </Border>
-      <Border Width="103" Height="115" CornerRadius="16" Background="#905A56">
-        <StackPanel VerticalAlignment="Center" Spacing="5">
-          <Image Source="ms-appx:///Assets/drinkit_ic_espresso.png" Height="46" />
-          <TextBlock Text="Espresso&#x0a;Drinkit" Foreground="White" FontSize="12.5" TextAlignment="Center" LineHeight="15" />
-        </StackPanel>
-      </Border>
-      <Border Width="103" Height="115" CornerRadius="16" Background="#9A6E65">
-        <StackPanel VerticalAlignment="Center" Spacing="2">
-          <TextBlock Text="+" Foreground="White" FontSize="24" TextAlignment="Center" />
-          <TextBlock Text="Healthy all&#x0a;in one" Foreground="White" FontSize="12.5" TextAlignment="Center" LineHeight="15" />
-        </StackPanel>
-      </Border>
-    </StackPanel>
+    <!-- modifier cards: built from the selected product's modifierIds (catalog.json) -->
+    <StackPanel x:Name="ModifierCards" Grid.Row="5" Orientation="Horizontal" Spacing="5" Padding="6,4,0,14" />
 
     <!-- bottom bar: ref y1378..1680; pills h76 centered ~y751; photo backdrop shows through -->
     <Grid Grid.Row="6">
