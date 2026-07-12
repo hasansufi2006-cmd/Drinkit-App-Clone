@@ -91,7 +91,7 @@ public partial class App : Application
         MainWindow.AppWindow?.Resize(new Windows.Graphics.SizeInt32 { Width = 384, Height = 840 });
 
         // Deterministic launch route for automated screen capture:
-        //   DRINKIT_ROUTE=Customize DRINKIT_SEED=1 dotnet run ...
+        //   DRINKIT_ROUTE=CartPage DRINKIT_SEED=1 ...
         var startRoute = Environment.GetEnvironmentVariable("DRINKIT_ROUTE");
         var startProduct = Environment.GetEnvironmentVariable("DRINKIT_PRODUCT");
         if (!string.IsNullOrEmpty(startProduct))
@@ -208,10 +208,10 @@ public partial class App : Application
         Services.Flow.Log("autowalk", "run", "start");
         await Go("Menu");
         await Go("DrinkitProduct");
-        await Go("Customize");
         var walkProduct = Services.Catalog.Products.First(p => p.Id == "raspberry-latte");
         var walkPrice = Services.Catalog.PriceOf(walkProduct, "M") + Services.Catalog.Modifier("vanilla").Price;
-        DrinkItClone.Core.Cart.Add($"{walkProduct.Name} (custom)", "M", walkPrice, Services.Catalog.DisplayImage(walkProduct) ?? "");
+        DrinkItClone.Core.Cart.Add($"{walkProduct.Name} (custom)", "M", walkPrice,
+            Services.Catalog.DisplayImage(walkProduct) ?? "", [Services.Catalog.Modifier("vanilla").Name]);
         Services.Flow.Log("autowalk", "cart", "add", $"total={DrinkItClone.Core.Cart.Total:0.0#}");
         await Go("CartPage", $"items={DrinkItClone.Core.Cart.Count}");
         DrinkItClone.Core.Cart.Clear();
@@ -231,7 +231,6 @@ public partial class App : Application
             new DataViewMap<SecondPage, SecondModel, Entity>(),
             new ViewMap<DrinkitProductPage>(),
             new ViewMap<MenuPage>(),
-            new ViewMap<CustomizePage>(),
             new ViewMap<CartPage>(),
             new ViewMap<OrderStatusPage>(),
             new ViewMap<StoresPage>(),
@@ -246,7 +245,6 @@ public partial class App : Application
                     new ("Second", View: views.FindByViewModel<SecondModel>()),
                     new ("Menu", View: views.FindByView<MenuPage>(), IsDefault:true),
                     new ("DrinkitProduct", View: views.FindByView<DrinkitProductPage>()),
-                    new ("Customize", View: views.FindByView<CustomizePage>()),
                     new ("CartPage", View: views.FindByView<CartPage>()),
                     new ("OrderStatus", View: views.FindByView<OrderStatusPage>()),
                     new ("Stores", View: views.FindByView<StoresPage>()),
