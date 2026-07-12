@@ -170,7 +170,7 @@
     }
   ],
   "orderStatus": { "barista": "Barista Maria", "points": 120 },
-  "hero": { "title": "Warming you up", "linkText": "More", "image": "drinkit_backdrop.png" },
+  "hero": { "title": "Warming you up", "linkText": "More", "image": "drinkit_hero.png" },
   "promos": [
     { "id": "friend-drink", "title": "Any drink for 1 for an invited friend", "cta": "Apply", "image": "drinkit_hearthands.png", "tint": "#E4E9F7" },
     { "id": "first-food",   "title": "We gift any portion of food for 1",     "cta": "Apply", "image": "drinkit_food_sandwich.png", "tint": "#F3EFEA" }

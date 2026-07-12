@@ -4,80 +4,98 @@
       Background="White">
 
   <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="24" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="Auto" />
-    </Grid.RowDefinitions>
+    <!-- one scrolling surface: hero → tabs → feed or grid -->
+    <ScrollViewer x:Name="FeedScroll">
+      <StackPanel>
 
-    <!-- status bar (dark on white) -->
-    <Grid Grid.Row="0" Padding="28,4,14,0">
-      <TextBlock Text="10:56" Foreground="#1E1E1E" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Left" />
-      <Border Width="94" Height="21" CornerRadius="11" Background="#0A0A0A" HorizontalAlignment="Center" />
-      <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
-        <TextBlock Text="LTE" Foreground="#1E1E1E" FontSize="11" VerticalAlignment="Center" />
-        <Border Width="22" Height="11" CornerRadius="3" BorderBrush="#801E1E1E" BorderThickness="1" Padding="1.5">
-          <Rectangle Fill="#1E1E1E" RadiusX="1" RadiusY="1" HorizontalAlignment="Left" Width="13" />
-        </Border>
+        <!-- full-bleed campaign hero; fake status bar + store header overlay on top of it -->
+        <Grid x:Name="HeroHost" Height="430">
+          <Image x:Name="HeroImage" Stretch="UniformToFill" />
+          <!-- soft dark top gradient so the light status/header text reads on any photo -->
+          <Rectangle VerticalAlignment="Top" Height="120" IsHitTestVisible="False">
+            <Rectangle.Fill>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#66000000" Offset="0" />
+                <GradientStop Color="#00000000" Offset="1" />
+              </LinearGradientBrush>
+            </Rectangle.Fill>
+          </Rectangle>
+
+          <StackPanel VerticalAlignment="Top">
+            <!-- status bar (light over hero) -->
+            <Grid Padding="28,8,14,0">
+              <TextBlock Text="10:56" Foreground="White" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Left" />
+              <Border Width="94" Height="21" CornerRadius="11" Background="#0A0A0A" HorizontalAlignment="Center" />
+              <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock Text="LTE" Foreground="White" FontSize="11" VerticalAlignment="Center" />
+                <Border Width="22" Height="11" CornerRadius="3" BorderBrush="#80FFFFFF" BorderThickness="1" Padding="1.5">
+                  <Rectangle Fill="White" RadiusX="1" RadiusY="1" HorizontalAlignment="Left" Width="13" />
+                </Border>
+              </StackPanel>
+            </Grid>
+
+            <!-- store header: logo + name/hours left, avatar right -->
+            <Grid Padding="16,10,16,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Border Grid.Column="0" Width="42" Height="42" CornerRadius="21" Background="#1F47D7" Tapped="OnStoresTapped">
+                <TextBlock Text="🐋" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="10,2,0,0" Spacing="1" Background="Transparent"
+                          x:Name="StoreSelector" Tapped="OnStoresTapped">
+                <TextBlock x:Name="StoreNameText" Foreground="White" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock x:Name="StoreHoursText" Foreground="#CCFFFFFF" FontSize="12" />
+              </StackPanel>
+              <Border Grid.Column="2" Width="42" Height="42" CornerRadius="21" Background="#E8FFFFFF" Tapped="OnAvatarTapped">
+                <TextBlock Text="👤" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </Grid>
+          </StackPanel>
+
+          <!-- campaign title + link, bottom center of hero -->
+          <StackPanel VerticalAlignment="Bottom" Spacing="3" Margin="0,0,0,26" Background="Transparent" Tapped="OnHeroTapped">
+            <TextBlock x:Name="HeroTitleText" Foreground="White" FontSize="23" HorizontalAlignment="Center" />
+            <TextBlock x:Name="HeroLinkText" Foreground="#D9FFFFFF" FontSize="13" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Grid>
+
+        <!-- text category tabs (built in code-behind) -->
+        <ScrollViewer HorizontalScrollBarVisibility="Hidden" HorizontalScrollMode="Enabled"
+                      VerticalScrollMode="Disabled" Padding="20,14,0,4" Background="White">
+          <StackPanel x:Name="TabsPanel" Orientation="Horizontal" Spacing="22" />
+        </ScrollViewer>
+
+        <!-- 'for you': sectioned feed (built in MenuPage.Feed.cs) -->
+        <StackPanel x:Name="FeedHost" Padding="0,6,0,96" Background="White" />
+
+        <!-- other tabs: filtered product grid -->
+        <Grid x:Name="ProductGrid" RowSpacing="12" ColumnSpacing="12" Margin="14,8,14,96" Visibility="Collapsed">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+        </Grid>
+
       </StackPanel>
-    </Grid>
-
-    <!-- header -->
-    <Grid Grid.Row="1" Padding="20,14,20,6">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
-      <StackPanel Grid.Column="0" Spacing="2">
-        <TextBlock x:Name="BrandText" Text="drinkit" Foreground="#1F47D7" FontSize="26" FontWeight="Bold" />
-        <StackPanel Orientation="Horizontal" Spacing="4" x:Name="StoreSelector" Background="Transparent"
-                    Padding="0,4,20,6" Tapped="OnStoresTapped">
-          <TextBlock x:Name="StoreNameText" Foreground="#1E1E1E" FontSize="13" />
-          <TextBlock Text="⌄" Foreground="#8A8A8A" FontSize="13" />
-        </StackPanel>
-      </StackPanel>
-      <Border Grid.Column="1" Width="40" Height="40" CornerRadius="20" Background="#F1F4F9"
-              Margin="0,0,8,0" Tapped="OnReferTapped">
-        <TextBlock Text="🎁" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
-      </Border>
-      <Border Grid.Column="2" Width="40" Height="40" CornerRadius="20" Background="#F1F4F9" Tapped="OnStoresTapped">
-        <TextBlock Text="📍" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
-      </Border>
-    </Grid>
-
-    <!-- category chips (built in code-behind, tappable filters) -->
-    <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Hidden" HorizontalScrollMode="Enabled"
-                  VerticalScrollMode="Disabled" Padding="20,4,0,10">
-      <StackPanel x:Name="ChipsPanel" Orientation="Horizontal" Spacing="8" />
     </ScrollViewer>
 
-    <!-- product grid -->
-    <ScrollViewer Grid.Row="3" Padding="14,0,14,0">
-      <Grid x:Name="ProductGrid" RowSpacing="12" ColumnSpacing="12" Margin="0,4,0,16">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-
-      </Grid>
-    </ScrollViewer>
-
-    <!-- cart pill -->
-    <Border Grid.Row="4" x:Name="CartPill" Background="#1F47D7" CornerRadius="28" Height="56"
-            Margin="20,8,20,18" Visibility="Collapsed" Tapped="OnCartTapped">
+    <!-- floating cart pill -->
+    <Border x:Name="CartPill" Background="#1F47D7" CornerRadius="28" Height="56" VerticalAlignment="Bottom"
+            Margin="20,0,20,18" Visibility="Collapsed" Tapped="OnCartTapped">
       <Grid Padding="20,0">
         <TextBlock x:Name="CartCountText" Foreground="White" FontSize="15" FontWeight="SemiBold"
-                   VerticalAlignment="Center" HorizontalAlignment="Left" Text="Cart · 0" />
+                   VerticalAlignment="Center" HorizontalAlignment="Left" />
         <TextBlock x:Name="CartTotalText" Foreground="White" FontSize="15" FontWeight="SemiBold"
-                   VerticalAlignment="Center" HorizontalAlignment="Right" Text="0.0" />
+                   VerticalAlignment="Center" HorizontalAlignment="Right" />
       </Grid>
     </Border>
   </Grid>

@@ -10,7 +10,10 @@ namespace DrinkItClone.Presentation;
 
 public sealed partial class MenuPage : Page
 {
-    private string _category = "Coffee";
+    private const string TabForYou = "for you";
+    private const string TabNew = "new";
+
+    private string _tab = TabForYou;
 
     public MenuPage()
     {
@@ -19,9 +22,9 @@ public sealed partial class MenuPage : Page
         {
             Cart.Changed += UpdateCartPill;
             UpdateCartPill();
-            StoreNameText.Text = Catalog.Data.Store.Name;
-            BuildChips();
-            BuildGrid();
+            ApplyHeader();
+            BuildTabs();
+            ShowTab(_tab);
             Ui.AnimateEntrance((FrameworkElement)Content);
             Ui.PressFeedback(CartPill, StoreSelector);
             Flow.RootNavigator = this.Navigator();
@@ -36,40 +39,65 @@ public sealed partial class MenuPage : Page
         Flow.Log(nameof(MenuPage), "page", "shown");
     }
 
-    private void BuildChips()
+    private void ApplyHeader()
     {
-        ChipsPanel.Children.Clear();
-        foreach (var cat in Catalog.Categories)
+        StoreNameText.Text = Catalog.Data.Store.Name;
+        StoreHoursText.Text = $"until {Catalog.Data.Store.OpenUntil}";
+        var hero = Catalog.Data.Hero;
+        HeroTitleText.Text = hero?.Title ?? "";
+        HeroLinkText.Text = hero?.LinkText ?? "";
+        HeroImage.Source = hero?.Image is string img
+            ? new BitmapImage(new Uri($"ms-appx:///Assets/{img}"))
+            : null;
+    }
+
+    private IReadOnlyList<string> Tabs => [TabForYou, TabNew, .. Catalog.Categories];
+
+    private void BuildTabs()
+    {
+        TabsPanel.Children.Clear();
+        foreach (var tab in Tabs)
         {
-            var selected = cat == _category;
-            var chip = new Border
+            var selected = tab == _tab;
+            var text = new TextBlock
             {
-                Background = new SolidColorBrush(selected ? Color.FromArgb(255, 31, 71, 215) : Color.FromArgb(255, 241, 244, 249)),
-                CornerRadius = new CornerRadius(18),
-                Padding = new Thickness(16, 8, 16, 8),
-                Child = new TextBlock
-                {
-                    Text = cat, FontSize = 13,
-                    FontWeight = selected ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal,
-                    Foreground = new SolidColorBrush(selected ? Colors.White : Color.FromArgb(255, 30, 30, 30)),
-                },
+                Text = tab, FontSize = 17,
+                FontWeight = selected ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal,
+                Foreground = new SolidColorBrush(selected ? Color.FromArgb(255, 30, 30, 30) : Color.FromArgb(255, 167, 175, 190)),
             };
-            chip.Tapped += (_, _) =>
+            var hit = new Border { Background = new SolidColorBrush(Colors.Transparent), Padding = new Thickness(0, 2, 0, 8), Child = text };
+            hit.Tapped += (_, _) =>
             {
-                _category = cat;
-                Flow.Log(nameof(MenuPage), $"chip:{cat}", "filter", $"category={cat}");
-                BuildChips();
-                BuildGrid();
+                _tab = tab;
+                Flow.Log(nameof(MenuPage), $"tab:{tab}", "select");
+                BuildTabs();
+                ShowTab(tab);
             };
-            Ui.PressFeedback(chip);
-            ChipsPanel.Children.Add(chip);
+            Ui.PressFeedback(hit);
+            TabsPanel.Children.Add(hit);
         }
     }
 
-    private void BuildGrid()
+    private void ShowTab(string tab)
+    {
+        if (tab == TabForYou)
+        {
+            FeedHost.Visibility = Visibility.Visible;
+            ProductGrid.Visibility = Visibility.Collapsed;
+            BuildFeed();
+            return;
+        }
+        FeedHost.Visibility = Visibility.Collapsed;
+        ProductGrid.Visibility = Visibility.Visible;
+        BuildGrid(tab);
+    }
+
+    private void BuildGrid(string tab)
     {
         ProductGrid.Children.Clear();
-        var items = Catalog.Products.Where(p => p.Categories.Contains(_category)).ToList();
+        var items = (tab == TabNew
+            ? Catalog.Products.Where(p => p.Badges.Contains("new"))
+            : Catalog.Products.Where(p => p.Categories.Contains(tab))).ToList();
         if (items.Count == 0)
         {
             var empty = new TextBlock
@@ -82,7 +110,6 @@ public sealed partial class MenuPage : Page
             ProductGrid.Children.Add(empty);
             return;
         }
-
         for (var i = 0; i < items.Count; i++)
         {
             var card = BuildCard(items[i]);
@@ -163,15 +190,23 @@ public sealed partial class MenuPage : Page
         CartTotalText.Text = Cart.Total.ToString("0.0");
     }
 
-    private void OnProductTapped(object sender, TappedRoutedEventArgs e)
-        => Flow.Navigate(this, "product-card", "DrinkitProduct");
+    private void OnHeroTapped(object sender, TappedRoutedEventArgs e)
+        => Flow.Log(nameof(MenuPage), "hero", "tap", $"campaign={HeroTitleText.Text}");
+
+    private void OnAvatarTapped(object sender, TappedRoutedEventArgs e)
+        => Flow.Log(nameof(MenuPage), "avatar", "tap");
 
     private void OnCartTapped(object sender, TappedRoutedEventArgs e)
         => Flow.Navigate(this, "cart-pill", "CartPage", $"count={Cart.Count} total={Cart.Total:0.0#}");
 
     private void OnStoresTapped(object sender, TappedRoutedEventArgs e)
-        => Flow.Navigate(this, "stores-button", "Stores");
+        => Flow.Navigate(this, "store-header", "Stores");
 
     private void OnReferTapped(object sender, TappedRoutedEventArgs e)
-        => Flow.Navigate(this, "gifts-button", "Refer");
+        => Flow.Navigate(this, "gift-cta", "Refer");
+
+    private void BuildFeed()
+    {
+        FeedHost.Children.Clear(); // sections arrive in Task 4 (MenuPage.Feed.cs)
+    }
 }
