@@ -68,6 +68,15 @@
 
 **Open items (next session):** chroma-key artifacts on complex photos (sandwich interior speckling — proper segmentation would fix); nutrition row is static per-product; modifier cards not product-aware; DRINKIT_ROUTE=Menu harness quirk (real default launch fine); fonts still template defaults; Figma community file still available for exact geometry if duplicated by the user.
 
+## Phase 4 — Cart & checkout (2026-07-12, session 4)
+
+**The cart is Drinkit's sectioned checkout.** Executed [docs/superpowers/plans/2026-07-12-phase4-cart-checkout.md](docs/superpowers/plans/2026-07-12-phase4-cart-checkout.md):
+
+- **Core**: `CatalogData.CartConfig` (`cart` in JSON: upsell / discount / photoOnReceipt / payment) with upsell product-ref validation. **33 tests green.**
+- **[CartPage](DrinkItClone/DrinkItClone/Presentation/CartPage.xaml)**: store + "we'll prepare it in ~5 min" header (prepMinutes from JSON); item rows render grouped **modifier sub-lines** ("+ Vanilla ×2") from `CartItem.Modifiers`; new [CartPage.Sections.cs](DrinkItClone/DrinkItClone/Presentation/CartPage.Sections.cs) builds "tastier together" (upsell adds in place via `Rebuild()`), "discounts and promotions" (tinted card), "photo on receipt" (📸 card + Add photo CTA); the Mastercard chip became the JSON-labelled "💳 Add card" payment selector. Pay → clear → OrderStatus unchanged.
+- **Harness**: `DRINKIT_SEED_MODS=1` seeds an extra modifier-bearing line (19.65) for captures without disturbing the 26.5 base-seed invariant.
+- **Exit gate**: 33/33 tests, build 0 errors, autowalk green, sweep clean. Capture: `phase4-cart.png` — section-for-section vs the EN Cart frame (46.15 total = 17.5 + 9.0 + 19.65).
+
 ## Phase 3 — Product card + customize merge (2026-07-12, session 4)
 
 **One product surface, two states.** Executed [docs/superpowers/plans/2026-07-12-phase3-product-card.md](docs/superpowers/plans/2026-07-12-phase3-product-card.md) (5 tasks):
