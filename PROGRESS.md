@@ -68,6 +68,19 @@
 
 **Open items (next session):** chroma-key artifacts on complex photos (sandwich interior speckling — proper segmentation would fix); nutrition row is static per-product; modifier cards not product-aware; DRINKIT_ROUTE=Menu harness quirk (real default launch fine); fonts still template defaults; Figma community file still available for exact geometry if duplicated by the user.
 
+## Phase 2 — Home feed (2026-07-11, session 3)
+
+**The home screen is now Drinkit's real information architecture.** Executed [docs/superpowers/plans/2026-07-11-phase2-home-feed.md](docs/superpowers/plans/2026-07-11-phase2-home-feed.md) (5 tasks, 5 commits):
+
+- **Core**: feed models (`HeroDef`, `PromoDef` w/ tint, `LoyaltyDef`, `GiftDef`, `FeedSectionDef`) + validation (unknown section types, unresolved product refs, sections without their backing objects all fail fast). 10 new tests → **25 total, green**.
+- **catalog.json**: `hero` (campaign title/link/image), 2 tinted `promos`, `loyalty` (days left / remaining / target), `gift` card, and a 7-section `feed` in the reference order: promos → loyalty → "Dasha, want your usual?" → pay-it-forward → order again → worth a shot → new for you. Categories lowercased to match the reference tabs.
+- **MenuPage rebuilt** ([MenuPage.xaml](DrinkItClone/DrinkItClone/Presentation/MenuPage.xaml) + [MenuPage.Feed.cs](DrinkItClone/DrinkItClone/Presentation/MenuPage.Feed.cs)): one scrolling surface — full-bleed campaign hero with the fake status bar + store header (logo, name, "until 22:00", avatar) overlaid, text tabs (*for you / new / coffee / not coffee / food / desserts*; `new` = badge filter, others = category grid, `for you` = feed), sectioned feed with per-type renderers, floating cart pill. Old wordmark header + 🎁/📍 buttons removed per reference (Stores via store header, Refer via gift CTA).
+- **Out-of-stock state**: unavailable products in carousels render dimmed with an "I ran out" chip and a "Come back!" pill (blocked add/nav) — Babyccino demonstrates it in "order again".
+- **Capture harness**: new `DRINKIT_SCROLL=<px>` env hook scrolls the feed for deterministic mid/bottom screenshots (`phase2-feed-{top,mid,bottom}.png`).
+- **Content-swap proof**: the hero image was fixed from the chrome-baked `drinkit_backdrop.png` to `drinkit_hero.png` by editing one JSON line — no code change.
+- **Exit gate**: 25/25 tests, build 0 errors, autowalk fully green + `feed built sections=7`, literal sweep clean, all 7 routes re-captured (`phase2-final-*.png`).
+- **Known stand-ins for Phase 6**: hero/promo/gift images reuse existing assets; products without tiles show ☕ placeholders; menu-route capture still races the deferred resize (direct launch is clean).
+
 ## Phase 1 — JSON catalog (2026-07-11, session 3)
 
 **The app now runs 100% from data.** Executed [docs/superpowers/plans/2026-07-11-phase1-json-catalog.md](docs/superpowers/plans/2026-07-11-phase1-json-catalog.md) end-to-end (9 tasks, 9 commits; repo git-initialized this session):

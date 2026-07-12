@@ -115,7 +115,7 @@ public sealed partial class MenuPage
         return HorizontalRow(row);
     }
 
-    // ---- loyalty: kitbox progress card ----
+    // ---- loyalty: progress card toward the next reward box ----
     private UIElement BuildLoyaltyCard()
     {
         var l = Catalog.Data.Loyalty!;
