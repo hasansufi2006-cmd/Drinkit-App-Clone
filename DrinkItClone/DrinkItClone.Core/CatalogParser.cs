@@ -79,6 +79,12 @@ public static class CatalogParser
             if (s.Type == "gift" && data.Gift is null) errors.Add("feed: gift section present but no gift object defined.");
         }
 
+        if (data.CartConfig?.Upsell is { } upsell)
+        {
+            foreach (var id in upsell.ProductIds.Where(id => !productIds.Contains(id)))
+                errors.Add($"cart.upsell references unknown product '{id}'.");
+        }
+
         if (errors.Count > 0)
             throw new CatalogFormatException("Catalog validation failed:\n- " + string.Join("\n- ", errors));
 

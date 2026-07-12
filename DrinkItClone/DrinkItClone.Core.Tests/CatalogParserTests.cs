@@ -171,6 +171,36 @@ public class CatalogParserTests
     }
 
     [Fact]
+    public void Parse_CartUpsellWithUnknownProduct_Throws()
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(MinimalValid)!;
+        node["cart"] = System.Text.Json.Nodes.JsonNode.Parse(
+            """{ "upsell": { "title": "tastier together", "productIds": ["ghost"] } }""");
+        var ex = Assert.Throws<CatalogFormatException>(() => CatalogParser.Parse(node.ToJsonString()));
+        Assert.Contains("ghost", ex.Message);
+    }
+
+    [Fact]
+    public void Parse_ValidCartConfig_Succeeds()
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(MinimalValid)!;
+        node["cart"] = System.Text.Json.Nodes.JsonNode.Parse(
+            """
+            {
+              "upsell": { "title": "tastier together", "productIds": ["latte"] },
+              "discount": { "title": "discounts and promotions", "text": "-50% on three croissants", "tint": "#E7EFDC" },
+              "photoOnReceipt": { "title": "photo on receipt", "text": "Take a pic", "cta": "Add photo" },
+              "payment": { "addLabel": "Add card" }
+            }
+            """);
+        var cat = CatalogParser.Parse(node.ToJsonString());
+        Assert.Equal("tastier together", cat.CartConfig!.Upsell!.Title);
+        Assert.Equal("Add card", cat.CartConfig.Payment!.AddLabel);
+        Assert.Contains("croissants", cat.CartConfig.Discount!.Text);
+        Assert.Equal("Add photo", cat.CartConfig.PhotoOnReceipt!.Cta);
+    }
+
+    [Fact]
     public void Parse_ValidFeed_Succeeds()
     {
         var node = WithFeed(

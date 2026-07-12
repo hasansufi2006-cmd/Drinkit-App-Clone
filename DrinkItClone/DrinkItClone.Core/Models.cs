@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace DrinkItClone.Core;
 
 public sealed class SizeDef
@@ -101,6 +103,39 @@ public sealed class FeedSectionDef
     public IReadOnlyList<string> ProductIds { get; init; } = [];
 }
 
+public sealed class CartUpsellDef
+{
+    public string Title { get; init; } = "";
+    public IReadOnlyList<string> ProductIds { get; init; } = [];
+}
+
+public sealed class CartDiscountDef
+{
+    public string Title { get; init; } = "";
+    public string Text { get; init; } = "";
+    public string? Tint { get; init; }
+}
+
+public sealed class CartPhotoDef
+{
+    public string Title { get; init; } = "";
+    public string Text { get; init; } = "";
+    public string Cta { get; init; } = "";
+}
+
+public sealed class CartPaymentDef
+{
+    public string AddLabel { get; init; } = "";
+}
+
+public sealed class CartConfigDef
+{
+    public CartUpsellDef? Upsell { get; init; }
+    public CartDiscountDef? Discount { get; init; }
+    public CartPhotoDef? PhotoOnReceipt { get; init; }
+    public CartPaymentDef? Payment { get; init; }
+}
+
 public sealed class CatalogData
 {
     public StoreDef Store { get; init; } = new();
@@ -113,6 +148,8 @@ public sealed class CatalogData
     public LoyaltyDef? Loyalty { get; init; }
     public GiftDef? Gift { get; init; }
     public IReadOnlyList<FeedSectionDef> Feed { get; init; } = [];
+    [JsonPropertyName("cart")]
+    public CartConfigDef? CartConfig { get; init; }
 }
 
 public sealed class CatalogFormatException(string message) : Exception(message);

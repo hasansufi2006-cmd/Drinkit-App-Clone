@@ -101,6 +101,17 @@ public class EmbeddedCatalogTests
     }
 
     [Fact]
+    public void Load_CartConfig_IsCompleteForCheckoutSections()
+    {
+        var cat = EmbeddedCatalog.Load();
+        var cc = cat.CartConfig!;
+        Assert.True(cc.Upsell!.ProductIds.Count >= 2);
+        Assert.False(string.IsNullOrWhiteSpace(cc.Discount!.Text));
+        Assert.False(string.IsNullOrWhiteSpace(cc.PhotoOnReceipt!.Text));
+        Assert.False(string.IsNullOrWhiteSpace(cc.Payment!.AddLabel));
+    }
+
+    [Fact]
     public void Load_Categories_AreLowercaseReferenceTabs()
     {
         var cat = EmbeddedCatalog.Load();

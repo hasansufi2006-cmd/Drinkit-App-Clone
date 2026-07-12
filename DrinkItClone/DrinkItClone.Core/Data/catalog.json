@@ -185,5 +185,11 @@
     { "type": "productCarousel", "title": "order again", "productIds": ["babyccino", "classic-croissant", "three-cheese-sandwich"] },
     { "type": "compactList", "title": "worth a shot", "productIds": ["drip-box-ethiopia", "tea-tonic-spiced-orange"] },
     { "type": "bigCards", "title": "new for you", "productIds": ["chicken-quinoa-bowl", "panini-ham-cheese"] }
-  ]
+  ],
+  "cart": {
+    "upsell": { "title": "tastier together", "productIds": ["classic-croissant", "syrniki-jam", "three-cheese-sandwich"] },
+    "discount": { "title": "discounts and promotions", "text": "-50% on three croissants when you buy a drink", "tint": "#E7EFDC" },
+    "photoOnReceipt": { "title": "photo on receipt", "text": "Take a pic, we will print it out and add it to your order as a gift", "cta": "Add photo" },
+    "payment": { "addLabel": "Add card" }
+  }
 }
