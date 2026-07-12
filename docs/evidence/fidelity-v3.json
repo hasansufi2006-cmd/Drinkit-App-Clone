@@ -1,0 +1,12 @@
+{
+  "reference": "docs/reference/drinkit/ref-product-detail.png",
+  "render": "docs/evidence/phase0-spike-render-v3.png",
+  "ssim": 0.7571,
+  "deltaE_mean": 8.74,
+  "deltaE_p95": 43.83,
+  "sc5_targets": {
+    "ssim": ">=0.90",
+    "deltaE_mean": "<=5"
+  },
+  "sc5_pass": false
+}

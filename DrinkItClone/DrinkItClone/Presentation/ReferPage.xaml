@@ -1,0 +1,66 @@
+<Page x:Class="DrinkItClone.Presentation.ReferPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#1B32C8">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- blue illustration header -->
+    <Grid Grid.Row="0">
+      <Image Source="ms-appx:///Assets/drinkit_hearthands.png" Stretch="UniformToFill" Height="280"
+             VerticalAlignment="Top" />
+      <!-- status bar -->
+      <Grid VerticalAlignment="Top" Padding="28,8,14,0">
+        <TextBlock Text="10:56" Foreground="White" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Left" />
+        <Border Width="94" Height="21" CornerRadius="11" Background="#0A0A0A" HorizontalAlignment="Center" />
+        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <TextBlock Text="LTE" Foreground="White" FontSize="11" VerticalAlignment="Center" />
+          <Border Width="22" Height="11" CornerRadius="3" BorderBrush="#80FFFFFF" BorderThickness="1" Padding="1.5">
+            <Rectangle Fill="White" RadiusX="1" RadiusY="1" HorizontalAlignment="Left" Width="13" />
+          </Border>
+        </StackPanel>
+      </Grid>
+      <Border Width="38" Height="38" CornerRadius="19" Background="#33FFFFFF" HorizontalAlignment="Left"
+              VerticalAlignment="Top" Margin="16,44,0,0" Tapped="OnBackTapped">
+        <TextBlock Text="←" Foreground="White" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+    </Grid>
+
+    <!-- white sheet -->
+    <Border Grid.Row="1" Background="White" CornerRadius="28,28,0,0" Margin="0,-26,0,0" Padding="20,24,20,20">
+      <ScrollViewer>
+        <StackPanel Spacing="16">
+          <TextBlock Text="Get a free drink" Foreground="#1E1E1E" FontSize="24" HorizontalAlignment="Center" />
+          <TextBlock Text="Enjoy a free drink after your friend makes&#x0a;the first order in the app"
+                     Foreground="#6E7686" FontSize="14" TextAlignment="Center" LineHeight="20" />
+          <Border Background="#1F47D7" CornerRadius="28" Height="56" Tapped="OnInviteTapped">
+            <TextBlock x:Name="InviteText" Text="Invite a friend" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <Border Background="#F1F5F8" CornerRadius="20" Padding="18,16">
+            <StackPanel Spacing="8">
+              <TextBlock Text="You invite, we treat" Foreground="#1E1E1E" FontSize="17" FontWeight="SemiBold" />
+              <TextBlock Text="Share the link with a friend. They make order in our app and receive a reward. You, in return, get any drink for free"
+                         Foreground="#4A5264" FontSize="13.5" TextWrapping="Wrap" LineHeight="19" />
+            </StackPanel>
+          </Border>
+          <Border Background="#F1F5F8" CornerRadius="20" Padding="16,14">
+            <StackPanel Orientation="Horizontal" Spacing="14">
+              <Border Width="48" Height="48" CornerRadius="24" Background="#E4EBF2">
+                <TextBlock Text="👀" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <TextBlock Text="1 friend" Foreground="#1E1E1E" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock Text="signed up with your drink" Foreground="#6E7686" FontSize="13" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Page>

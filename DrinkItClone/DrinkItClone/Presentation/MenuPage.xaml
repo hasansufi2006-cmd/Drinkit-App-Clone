@@ -1,0 +1,84 @@
+<Page x:Class="DrinkItClone.Presentation.MenuPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="White">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="24" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- status bar (dark on white) -->
+    <Grid Grid.Row="0" Padding="28,4,14,0">
+      <TextBlock Text="10:56" Foreground="#1E1E1E" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Left" />
+      <Border Width="94" Height="21" CornerRadius="11" Background="#0A0A0A" HorizontalAlignment="Center" />
+      <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <TextBlock Text="LTE" Foreground="#1E1E1E" FontSize="11" VerticalAlignment="Center" />
+        <Border Width="22" Height="11" CornerRadius="3" BorderBrush="#801E1E1E" BorderThickness="1" Padding="1.5">
+          <Rectangle Fill="#1E1E1E" RadiusX="1" RadiusY="1" HorizontalAlignment="Left" Width="13" />
+        </Border>
+      </StackPanel>
+    </Grid>
+
+    <!-- header -->
+    <Grid Grid.Row="1" Padding="20,14,20,6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Spacing="2">
+        <TextBlock x:Name="BrandText" Text="drinkit" Foreground="#1F47D7" FontSize="26" FontWeight="Bold" />
+        <StackPanel Orientation="Horizontal" Spacing="4" x:Name="StoreSelector" Background="Transparent"
+                    Padding="0,4,20,6" Tapped="OnStoresTapped">
+          <TextBlock Text="West Hollywood" Foreground="#1E1E1E" FontSize="13" />
+          <TextBlock Text="⌄" Foreground="#8A8A8A" FontSize="13" />
+        </StackPanel>
+      </StackPanel>
+      <Border Grid.Column="1" Width="40" Height="40" CornerRadius="20" Background="#F1F4F9"
+              Margin="0,0,8,0" Tapped="OnReferTapped">
+        <TextBlock Text="🎁" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <Border Grid.Column="2" Width="40" Height="40" CornerRadius="20" Background="#F1F4F9" Tapped="OnStoresTapped">
+        <TextBlock Text="📍" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+    </Grid>
+
+    <!-- category chips (built in code-behind, tappable filters) -->
+    <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Hidden" HorizontalScrollMode="Enabled"
+                  VerticalScrollMode="Disabled" Padding="20,4,0,10">
+      <StackPanel x:Name="ChipsPanel" Orientation="Horizontal" Spacing="8" />
+    </ScrollViewer>
+
+    <!-- product grid -->
+    <ScrollViewer Grid.Row="3" Padding="14,0,14,0">
+      <Grid x:Name="ProductGrid" RowSpacing="12" ColumnSpacing="12" Margin="0,4,0,16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+      </Grid>
+    </ScrollViewer>
+
+    <!-- cart pill -->
+    <Border Grid.Row="4" x:Name="CartPill" Background="#1F47D7" CornerRadius="28" Height="56"
+            Margin="20,8,20,18" Visibility="Collapsed" Tapped="OnCartTapped">
+      <Grid Padding="20,0">
+        <TextBlock x:Name="CartCountText" Foreground="White" FontSize="15" FontWeight="SemiBold"
+                   VerticalAlignment="Center" HorizontalAlignment="Left" Text="Cart · 0" />
+        <TextBlock x:Name="CartTotalText" Foreground="White" FontSize="15" FontWeight="SemiBold"
+                   VerticalAlignment="Center" HorizontalAlignment="Right" Text="0.0" />
+      </Grid>
+    </Border>
+  </Grid>
+</Page>

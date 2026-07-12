@@ -1,0 +1,80 @@
+<Page x:Class="DrinkItClone.Presentation.StoresPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="White">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- map -->
+    <Grid Grid.Row="0">
+      <Image Source="ms-appx:///Assets/drinkit_map.png" Stretch="UniformToFill" />
+      <!-- status bar over map -->
+      <Grid VerticalAlignment="Top" Padding="28,8,14,0">
+        <TextBlock Text="10:56" Foreground="#1E1E1E" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Left" />
+        <Border Width="94" Height="21" CornerRadius="11" Background="#0A0A0A" HorizontalAlignment="Center" />
+        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <TextBlock Text="LTE" Foreground="#1E1E1E" FontSize="11" VerticalAlignment="Center" />
+          <Border Width="22" Height="11" CornerRadius="3" BorderBrush="#801E1E1E" BorderThickness="1" Padding="1.5">
+            <Rectangle Fill="#1E1E1E" RadiusX="1" RadiusY="1" HorizontalAlignment="Left" Width="13" />
+          </Border>
+        </StackPanel>
+      </Grid>
+      <!-- close -->
+      <Border Width="38" Height="38" CornerRadius="19" Background="#E8FFFFFF" HorizontalAlignment="Right"
+              VerticalAlignment="Top" Margin="0,44,16,0" Tapped="OnCloseTapped">
+        <TextBlock Text="✕" Foreground="#1E1E1E" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+    </Grid>
+
+    <!-- bottom sheet -->
+    <Border Grid.Row="1" Background="White" CornerRadius="28,28,0,0" Margin="0,-24,0,0" Padding="16,10,16,20">
+      <StackPanel Spacing="12">
+        <Border Width="44" Height="4" CornerRadius="2" Background="#D9DEE7" HorizontalAlignment="Center" />
+        <!-- photo carousel: 3 full tiles + a fourth bleeding off the right edge like the reference -->
+        <StackPanel Orientation="Horizontal" Spacing="6" Height="182" Margin="2,0,-40,0">
+          <Border CornerRadius="12" Width="105">
+            <Image Source="ms-appx:///Assets/drinkit_store1.png" Stretch="UniformToFill" />
+          </Border>
+          <Border CornerRadius="12" Width="105">
+            <Image Source="ms-appx:///Assets/drinkit_store2.png" Stretch="UniformToFill" />
+          </Border>
+          <Border CornerRadius="12" Width="105">
+            <Image Source="ms-appx:///Assets/drinkit_store3.png" Stretch="UniformToFill" />
+          </Border>
+          <Border CornerRadius="12" Width="105">
+            <Image Source="ms-appx:///Assets/drinkit_store4.png" Stretch="UniformToFill" />
+          </Border>
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Text="West Hollywood" Foreground="#1E1E1E" FontSize="22" HorizontalAlignment="Center" />
+          <TextBlock Text="8424 Santa Monica Blvd, Suite C" Foreground="#1E1E1E" FontSize="14" HorizontalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+          <Border Background="#EDF1F6" CornerRadius="18" Padding="14,8">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="🕐" FontSize="13" VerticalAlignment="Center" />
+              <TextBlock Text="till 22:00" Foreground="#1E1E1E" FontSize="14" />
+            </StackPanel>
+          </Border>
+          <Border Background="#EDF1F6" CornerRadius="18" Padding="14,8">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="📍" FontSize="13" VerticalAlignment="Center" />
+              <TextBlock Text="Route" Foreground="#1E1E1E" FontSize="14" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <Border Background="#EDF3F1" CornerRadius="16" Padding="14,12">
+          <TextBlock Text="Suite C, ground floor. Free entrance" Foreground="#1E1E1E" FontSize="13" HorizontalAlignment="Center" />
+        </Border>
+        <Border Background="#1F47D7" CornerRadius="28" Height="56" Tapped="OnOrderHereTapped">
+          <TextBlock Text="Order here" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Page>

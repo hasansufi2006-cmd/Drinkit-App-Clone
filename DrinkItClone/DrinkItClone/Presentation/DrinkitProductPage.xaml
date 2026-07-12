@@ -1,0 +1,189 @@
+<Page x:Class="DrinkItClone.Presentation.DrinkitProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#1E2012">
+
+  <!-- Geometry derived from docs/reference/drinkit/ref-product-detail.png (768x1680), logical = ref/2 -->
+  <Grid Background="#4E5930">
+
+    <Grid.RowDefinitions>
+      <RowDefinition Height="24" />
+      <!-- status bar -->
+      <RowDefinition Height="76" />
+      <!-- header -->
+      <RowDefinition Height="50" />
+      <!-- nutrition -->
+      <RowDefinition Height="55" />
+      <!-- ingredients chip -->
+      <RowDefinition Height="*" />
+      <!-- hero photo -->
+      <RowDefinition Height="133" />
+      <!-- modifier cards -->
+      <RowDefinition Height="151" />
+      <!-- bottom bar -->
+    </Grid.RowDefinitions>
+
+    <!-- exact top gradient: chrome-free strip sampled from the reference's left edge -->
+    <Image Grid.Row="0" Grid.RowSpan="4" Source="ms-appx:///Assets/drinkit_topgradient.png"
+           Stretch="Fill" />
+
+    <!-- clean hero photo band (no baked chrome) -->
+    <Image x:Name="HeroImage" Grid.Row="4" Source="ms-appx:///Assets/drinkit_hero.png"
+           Stretch="UniformToFill" />
+
+    <!-- warm cake tones behind the modifier cards -->
+    <Rectangle Grid.Row="5">
+      <Rectangle.Fill>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Color="#8A7354" Offset="0" />
+          <GradientStop Color="#96665F" Offset="0.5" />
+          <GradientStop Color="#8A5F55" Offset="1" />
+        </LinearGradientBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+
+    <!-- dark cake shadow behind the bottom bar -->
+    <Rectangle Grid.Row="6">
+      <Rectangle.Fill>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+          <GradientStop Color="#5A3A2A" Offset="0" />
+          <GradientStop Color="#451F18" Offset="0.5" />
+          <GradientStop Color="#2E0A10" Offset="1" />
+        </LinearGradientBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+
+    <!-- status bar -->
+    <Grid Grid.Row="0" Padding="28,4,14,0">
+      <TextBlock Text="10:56" Foreground="White" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Left" />
+      <Border Width="94" Height="21" CornerRadius="11" Background="#0A0A0A" HorizontalAlignment="Center" />
+      <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <!-- signal bars -->
+        <StackPanel Orientation="Horizontal" Spacing="1.5" VerticalAlignment="Bottom">
+          <Rectangle Width="3" Height="4" Fill="White" RadiusX="1" RadiusY="1" />
+          <Rectangle Width="3" Height="6" Fill="White" RadiusX="1" RadiusY="1" />
+          <Rectangle Width="3" Height="8" Fill="White" RadiusX="1" RadiusY="1" />
+          <Rectangle Width="3" Height="10" Fill="White" RadiusX="1" RadiusY="1" />
+        </StackPanel>
+        <TextBlock Text="LTE" Foreground="White" FontSize="11" VerticalAlignment="Center" />
+        <!-- battery -->
+        <Border Width="22" Height="11" CornerRadius="3" BorderBrush="#80FFFFFF" BorderThickness="1" Padding="1.5">
+          <Rectangle Fill="White" RadiusX="1" RadiusY="1" HorizontalAlignment="Left" Width="13" />
+        </Border>
+      </StackPanel>
+    </Grid>
+
+    <!-- header: heart / title / close -->
+    <Grid Grid.Row="1" Padding="10,14,10,0" VerticalAlignment="Top">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="#2BFFFFFF" VerticalAlignment="Top" Margin="0,8,0,0" Tapped="OnHeartTapped">
+        <TextBlock x:Name="HeartIcon" Text="♥" Foreground="#59252525" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <TextBlock x:Name="TitleText" Grid.Column="1" Text="Raspberry Latte&#x0a;with Cheese Foam"
+                 Foreground="White" FontSize="19" TextAlignment="Center"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" LineHeight="25" />
+      <Border Grid.Column="2" Width="34" Height="34" CornerRadius="17" Background="#2BFFFFFF" VerticalAlignment="Top" Margin="0,8,0,0" Tapped="OnCloseTapped">
+        <TextBlock Text="✕" Foreground="White" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+    </Grid>
+
+    <!-- nutrition row -->
+    <Grid Grid.Row="2" Padding="6,8,6,0" ColumnSpacing="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" HorizontalAlignment="Center" Spacing="1">
+        <TextBlock Text="100 mg" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock Text="caffeine" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" HorizontalAlignment="Center" Spacing="1">
+        <TextBlock Text="395 kcal" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock Text="energy" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" HorizontalAlignment="Center" Spacing="1">
+        <TextBlock Text="11.1 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock Text="protein" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
+      </StackPanel>
+      <StackPanel Grid.Column="3" HorizontalAlignment="Center" Spacing="1">
+        <TextBlock Text="27.4 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock Text="fats" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
+      </StackPanel>
+      <StackPanel Grid.Column="4" HorizontalAlignment="Center" Spacing="1">
+        <TextBlock Text="22.7 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+        <TextBlock Text="carbs" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
+      </StackPanel>
+    </Grid>
+
+    <!-- ingredients chip: ref y350..410 → bottom-aligned in row ending at 205 -->
+    <Border Grid.Row="3" Background="#33E8EDE0" CornerRadius="16" Padding="15,7"
+            HorizontalAlignment="Center" VerticalAlignment="Bottom" Tapped="OnIngredientsTapped">
+      <TextBlock Text="Ingredients ⌄" Foreground="White" FontSize="13" />
+    </Border>
+
+    <!-- modifier cards: card fill matches each icon tile's own background for a seamless look -->
+    <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="5" Padding="6,4,0,14">
+      <Border Width="103" Height="115" CornerRadius="16" Background="#A56C6B">
+        <StackPanel VerticalAlignment="Center" Spacing="5">
+          <Image Source="ms-appx:///Assets/drinkit_ic_raspberry.png" Height="46" />
+          <TextBlock Text="Raspberry&#x0a;topping" Foreground="White" FontSize="12.5" TextAlignment="Center" LineHeight="15" />
+        </StackPanel>
+      </Border>
+      <Border Width="103" Height="115" CornerRadius="16" Background="#92474D">
+        <StackPanel VerticalAlignment="Center" Spacing="5">
+          <Image Source="ms-appx:///Assets/drinkit_ic_cheesefoam.png" Height="46" />
+          <TextBlock Text="Cheese foam" Foreground="White" FontSize="12.5" TextAlignment="Center" />
+        </StackPanel>
+      </Border>
+      <Border Width="103" Height="115" CornerRadius="16" Background="#905A56">
+        <StackPanel VerticalAlignment="Center" Spacing="5">
+          <Image Source="ms-appx:///Assets/drinkit_ic_espresso.png" Height="46" />
+          <TextBlock Text="Espresso&#x0a;Drinkit" Foreground="White" FontSize="12.5" TextAlignment="Center" LineHeight="15" />
+        </StackPanel>
+      </Border>
+      <Border Width="103" Height="115" CornerRadius="16" Background="#9A6E65">
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Text="+" Foreground="White" FontSize="24" TextAlignment="Center" />
+          <TextBlock Text="Healthy all&#x0a;in one" Foreground="White" FontSize="12.5" TextAlignment="Center" LineHeight="15" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+
+    <!-- bottom bar: ref y1378..1680; pills h76 centered ~y751; photo backdrop shows through -->
+    <Grid Grid.Row="6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <!-- size selector pill: whole pill toggles size (no dead zones) -->
+      <Border Grid.Column="0" Height="76" CornerRadius="38" Background="#73433731"
+              Padding="0,0,10,0" Margin="-15,24,0,0" VerticalAlignment="Top" Tapped="OnSizeLTapped">
+        <StackPanel Orientation="Horizontal" Spacing="48">
+          <Border x:Name="SizeMCircle" Width="76" Height="76" CornerRadius="38" Background="White" Tapped="OnSizeMTapped">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="SizeMLabel" Text="M" Foreground="#1E1E1E" FontSize="22" FontWeight="SemiBold" TextAlignment="Center" />
+              <TextBlock x:Name="SizeMSub" Text="350 ml" Foreground="#1E1E1E" FontSize="10.5" TextAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <Border x:Name="SizeLHit" Background="Transparent" Width="46" Height="76" Tapped="OnSizeLTapped">
+            <TextBlock x:Name="SizeLLabel" Text="L" Foreground="White" FontSize="20"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </StackPanel>
+      </Border>
+      <!-- add-to-cart pill: baked at x 217..414, y 713..789 -->
+      <Border Grid.Column="1" Height="76" CornerRadius="38" Background="#1F47D7"
+              Margin="40,24,-30,0" VerticalAlignment="Top" Tapped="OnAddTapped">
+        <TextBlock x:Name="AddPriceText" Foreground="White" FontSize="26" FontWeight="SemiBold"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,26,0" Text="+  17.5" />
+      </Border>
+    </Grid>
+  </Grid>
+</Page>
