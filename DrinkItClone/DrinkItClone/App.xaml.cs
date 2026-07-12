@@ -106,6 +106,13 @@ public partial class App : Application
             var syrniki = Services.Catalog.Products.First(p => p.Id == "syrniki-jam");
             DrinkItClone.Core.Cart.Add(rasp.Name, "M", Services.Catalog.PriceOf(rasp, "M"), Services.Catalog.DisplayImage(rasp) ?? "");
             DrinkItClone.Core.Cart.Add(syrniki.Name, "—", Services.Catalog.PriceOf(syrniki, "M"), Services.Catalog.DisplayImage(syrniki) ?? "");
+            if (Environment.GetEnvironmentVariable("DRINKIT_SEED_MODS") == "1")
+            {
+                var mod = Services.Catalog.Modifier("vanilla");
+                DrinkItClone.Core.Cart.Add($"{rasp.Name} (custom)", "M",
+                    Services.Catalog.PriceOf(rasp, "M") + mod.Price,
+                    Services.Catalog.DisplayImage(rasp) ?? "", [mod.Name]);
+            }
         }
 
         Host = string.IsNullOrEmpty(startRoute)

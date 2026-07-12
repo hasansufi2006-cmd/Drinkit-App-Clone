@@ -15,6 +15,10 @@ public sealed partial class CartPage : Page
         this.InitializeComponent();
         Loaded += (_, _) =>
         {
+            HeaderStoreText.Text = $"🐋 {Catalog.Data.Store.Name}";
+            HeaderPrepText.Text = $"we'll prepare it in ~{Catalog.Data.Store.PrepMinutes} min";
+            PaymentLabelText.Text = Catalog.Data.CartConfig?.Payment?.AddLabel ?? "";
+            Ui.PressFeedback(PaymentChip);
             Rebuild();
             Ui.AnimateEntrance((FrameworkElement)Content);
             Ui.PressFeedback(PayBar);
@@ -39,6 +43,7 @@ public sealed partial class CartPage : Page
             });
         }
         PayTotalText.Text = Cart.Total.ToString("0.0#");
+        BuildSections();
     }
 
     private Border BuildRow(CartItem item)
@@ -52,9 +57,9 @@ public sealed partial class CartPage : Page
         {
             Width = 64, Height = 64, CornerRadius = new CornerRadius(16),
             Background = new SolidColorBrush(Colors.White),
-            Child = new Image
+            Child = string.IsNullOrEmpty(item.Image) ? null : new Image
             {
-                Source = new BitmapImage(new Uri($"ms-appx:///Assets/{item.Image}")),
+                Source = Ui.Asset(item.Image),
                 Stretch = Stretch.UniformToFill,
             },
         };
@@ -72,6 +77,15 @@ public sealed partial class CartPage : Page
             Text = $"{item.Size} · {item.Price:0.0#}", FontSize = 12,
             Foreground = new SolidColorBrush(Color.FromArgb(255, 138, 147, 166)),
         });
+        foreach (var group in item.Modifiers.GroupBy(m => m))
+        {
+            mid.Children.Add(new TextBlock
+            {
+                Text = group.Count() > 1 ? $"+ {group.Key} ×{group.Count()}" : $"+ {group.Key}",
+                FontSize = 11.5,
+                Foreground = new SolidColorBrush(Color.FromArgb(255, 107, 121, 148)),
+            });
+        }
         Grid.SetColumn(mid, 1);
         grid.Children.Add(mid);
 
@@ -123,6 +137,9 @@ public sealed partial class CartPage : Page
 
     private void OnBackTapped(object sender, TappedRoutedEventArgs e)
         => Flow.Navigate(this, "back", "-");
+
+    private void OnPaymentTapped(object sender, TappedRoutedEventArgs e)
+        => Flow.Log(nameof(CartPage), "payment-method", "select", "add-card");
 
     private void OnPayTapped(object sender, TappedRoutedEventArgs e)
     {

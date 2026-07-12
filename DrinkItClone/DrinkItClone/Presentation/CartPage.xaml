@@ -23,32 +23,41 @@
       </StackPanel>
     </Grid>
 
-    <!-- header -->
-    <Grid Grid.Row="1" Padding="16,12,16,8">
-      <Border Width="34" Height="34" CornerRadius="17" Background="#F1F4F9"
-              HorizontalAlignment="Left" Tapped="OnBackTapped">
+    <!-- header: store + prep estimate -->
+    <Grid Grid.Row="1" Padding="16,12,16,8" ColumnSpacing="12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="#F1F4F9"
+              VerticalAlignment="Center" Tapped="OnBackTapped">
         <TextBlock Text="←" Foreground="#1E1E1E" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
       </Border>
-      <TextBlock Text="Your order" Foreground="#1E1E1E" FontSize="18" FontWeight="SemiBold"
-                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+        <TextBlock x:Name="HeaderStoreText" Foreground="#1E1E1E" FontSize="15" FontWeight="SemiBold" />
+        <TextBlock x:Name="HeaderPrepText" Foreground="#8A93A6" FontSize="12" />
+      </StackPanel>
     </Grid>
 
-    <!-- items -->
+    <!-- items + checkout sections -->
     <ScrollViewer Grid.Row="2" Padding="16,4,16,0">
-      <StackPanel x:Name="ItemsPanel" Spacing="10" Margin="0,0,0,12" />
+      <StackPanel>
+        <StackPanel x:Name="ItemsPanel" Spacing="10" Margin="0,0,0,12" />
+        <StackPanel x:Name="SectionsPanel" Spacing="8" Margin="0,0,0,16" />
+      </StackPanel>
     </ScrollViewer>
 
     <!-- swipe-to-pay bar -->
     <Grid Grid.Row="3" Padding="16,8,16,22">
       <Border x:Name="PayBar" Height="64" CornerRadius="32" Background="#F1F4F9" Tapped="OnPayTapped">
         <Grid Padding="8,0">
-          <!-- mastercard chip -->
-          <Border Width="84" Height="48" CornerRadius="24" Background="White" HorizontalAlignment="Left"
-                  VerticalAlignment="Center">
-            <Grid Width="38" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center">
-              <Ellipse Width="24" Height="24" Fill="#EB001B" HorizontalAlignment="Left" />
-              <Ellipse Width="24" Height="24" Fill="#F79E1B" Opacity="0.9" HorizontalAlignment="Right" />
-            </Grid>
+          <!-- payment method selector (label from catalog) -->
+          <Border x:Name="PaymentChip" Height="48" CornerRadius="24" Background="White" HorizontalAlignment="Left"
+                  VerticalAlignment="Center" Padding="14,0" Tapped="OnPaymentTapped">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <TextBlock Text="💳" FontSize="15" VerticalAlignment="Center" />
+              <TextBlock x:Name="PaymentLabelText" Foreground="#1E1E1E" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
           </Border>
           <TextBlock x:Name="PayTotalText" Text="0.0" Foreground="#1E1E1E" FontSize="20" FontWeight="SemiBold"
                      HorizontalAlignment="Center" VerticalAlignment="Center" />
