@@ -38,4 +38,8 @@
     </UnoFeatures>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\DrinkItClone.Core\DrinkItClone.Core.csproj" />
+  </ItemGroup>
+
 </Project>
