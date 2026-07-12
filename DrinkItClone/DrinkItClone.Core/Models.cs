@@ -37,6 +37,8 @@ public sealed class ProductDef
     public string? Ingredients { get; init; }
     public string? TileImage { get; init; }
     public string? SceneImage { get; init; }
+    /// <summary>Hex page tint used for product-page chrome when there is no SceneImage.</summary>
+    public string? SceneTint { get; init; }
     public IReadOnlyList<string> ModifierIds { get; init; } = [];
     public IReadOnlyList<string> CustomizeIds { get; init; } = [];
     public bool Available { get; init; } = true;

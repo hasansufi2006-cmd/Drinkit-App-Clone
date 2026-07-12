@@ -29,7 +29,7 @@
       "sizes": [ { "id": "M", "ml": 350, "price": 17.5 }, { "id": "L", "ml": 450, "price": 21.0 } ],
       "nutrition": { "caffeineMg": 100, "kcal": 395, "proteinG": 11.1, "fatsG": 27.4, "carbsG": 22.7 },
       "ingredients": "milk, espresso, raspberry puree, cheese foam",
-      "tileImage": "drinkit_hero.png", "sceneImage": "drinkit_hero.png",
+      "tileImage": "drinkit_hero.png", "sceneImage": "drinkit_hero.png", "sceneTint": "#4E5930",
       "modifierIds": ["raspberry-topping", "cheese-foam", "espresso-drinkit-shot", "healthy-all-in-one"],
       "customizeIds": ["raspberry", "vanilla", "coconut", "chestnut", "pistachio", "caramel", "toppings", "vanilla-syrup", "gingerbread"]
     },
@@ -39,7 +39,7 @@
       "sizes": [ { "id": "M", "ml": 350, "price": 14.0 }, { "id": "L", "ml": 450, "price": 16.5 } ],
       "nutrition": { "caffeineMg": 120, "kcal": 180, "proteinG": 8.2, "fatsG": 9.5, "carbsG": 14.0 },
       "ingredients": "milk, espresso, ice",
-      "tileImage": "drinkit_food_latte.png",
+      "tileImage": "drinkit_food_latte.png", "sceneTint": "#5B6470",
       "modifierIds": ["raspberry-topping", "cheese-foam", "espresso-drinkit-shot", "healthy-all-in-one"],
       "customizeIds": ["raspberry", "vanilla", "coconut", "chestnut", "pistachio", "caramel", "toppings", "vanilla-syrup", "gingerbread"]
     },
@@ -49,7 +49,7 @@
       "sizes": [ { "id": "M", "ml": 60, "price": 8.0 }, { "id": "L", "ml": 90, "price": 9.5 } ],
       "nutrition": { "caffeineMg": 180, "kcal": 25, "proteinG": 1.5, "fatsG": 0.5, "carbsG": 3.0 },
       "ingredients": "double espresso",
-      "tileImage": "drinkit_ic_espresso.png",
+      "tileImage": "drinkit_ic_espresso.png", "sceneTint": "#3B2C24",
       "modifierIds": ["healthy-all-in-one"],
       "customizeIds": ["vanilla", "caramel", "vanilla-syrup"]
     },
@@ -59,7 +59,7 @@
       "sizes": [ { "id": "M", "ml": 350, "price": 16.0 }, { "id": "L", "ml": 450, "price": 19.0 } ],
       "nutrition": { "caffeineMg": 110, "kcal": 320, "proteinG": 9.8, "fatsG": 18.2, "carbsG": 26.4 },
       "ingredients": "milk, espresso, cheese foam",
-      "tileImage": "drinkit_ic_cheesefoam.png",
+      "tileImage": "drinkit_ic_cheesefoam.png", "sceneTint": "#6B5D4F",
       "modifierIds": ["raspberry-topping", "espresso-drinkit-shot", "healthy-all-in-one"],
       "customizeIds": ["raspberry", "vanilla", "coconut", "chestnut", "pistachio", "caramel", "toppings", "vanilla-syrup", "gingerbread"]
     },
@@ -69,7 +69,7 @@
       "sizes": [ { "id": "STD", "price": 12.5 } ],
       "nutrition": { "kcal": 420, "proteinG": 18.5, "fatsG": 22.0, "carbsG": 38.0 },
       "ingredients": "seeded bread, cream cheese, berry jam, cured meat",
-      "tileImage": "drinkit_food_sandwich.png",
+      "tileImage": "drinkit_food_sandwich.png", "sceneTint": "#4A5230",
       "modifierIds": [],
       "customizeIds": []
     },
@@ -79,7 +79,7 @@
       "sizes": [ { "id": "STD", "price": 9.0 } ],
       "nutrition": { "kcal": 350, "proteinG": 16.0, "fatsG": 14.5, "carbsG": 39.0 },
       "ingredients": "cottage cheese, flour, strawberry jam",
-      "tileImage": "drinkit_food_syrniki.png",
+      "tileImage": "drinkit_food_syrniki.png", "sceneTint": "#6E4A3F",
       "modifierIds": [],
       "customizeIds": []
     },
@@ -89,7 +89,7 @@
       "sizes": [ { "id": "M", "ml": 350, "price": 15.5 }, { "id": "L", "ml": 450, "price": 18.5 } ],
       "nutrition": { "caffeineMg": 60, "kcal": 280, "proteinG": 9.0, "fatsG": 12.5, "carbsG": 31.0 },
       "ingredients": "milk, matcha, raspberry puree",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#46583C",
       "modifierIds": ["raspberry-topping", "healthy-all-in-one"],
       "customizeIds": ["raspberry", "vanilla", "coconut", "toppings", "vanilla-syrup"],
       "badges": ["new"]
@@ -100,7 +100,7 @@
       "sizes": [ { "id": "M", "ml": 200, "price": 6.0 } ],
       "nutrition": { "kcal": 90, "proteinG": 4.5, "fatsG": 5.0, "carbsG": 7.5 },
       "ingredients": "steamed milk, marshmallows",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#7A6E5F",
       "modifierIds": [],
       "customizeIds": [],
       "available": false
@@ -111,7 +111,7 @@
       "sizes": [ { "id": "M", "ml": 350, "price": 14.5 }, { "id": "L", "ml": 450, "price": 17.0 } ],
       "nutrition": { "caffeineMg": 40, "kcal": 120, "proteinG": 0.5, "fatsG": 0.0, "carbsG": 29.0 },
       "ingredients": "black tea, tonic, orange, spices",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#7A4E2E",
       "modifierIds": ["healthy-all-in-one"],
       "customizeIds": ["vanilla-syrup", "gingerbread"],
       "badges": ["new"]
@@ -122,7 +122,7 @@
       "sizes": [ { "id": "M", "ml": 250, "price": 20.5 } ],
       "nutrition": { "caffeineMg": 210, "kcal": 5, "proteinG": 0.5, "fatsG": 0.0, "carbsG": 1.0 },
       "ingredients": "single-origin filter coffee",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#33261E",
       "modifierIds": [],
       "customizeIds": []
     },
@@ -132,7 +132,7 @@
       "sizes": [ { "id": "STD", "price": 8.5 } ],
       "nutrition": { "kcal": 310, "proteinG": 6.5, "fatsG": 17.0, "carbsG": 32.5 },
       "ingredients": "butter croissant",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#7A5C36",
       "modifierIds": [],
       "customizeIds": []
     },
@@ -142,7 +142,7 @@
       "sizes": [ { "id": "STD", "price": 14.0 } ],
       "nutrition": { "kcal": 450, "proteinG": 21.0, "fatsG": 24.0, "carbsG": 36.0 },
       "ingredients": "three cheeses, pastrami, grain bread",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#6B5636",
       "modifierIds": [],
       "customizeIds": []
     },
@@ -152,7 +152,7 @@
       "sizes": [ { "id": "STD", "price": 14.5 } ],
       "nutrition": { "kcal": 395, "proteinG": 24.0, "fatsG": 14.5, "carbsG": 41.0 },
       "ingredients": "chicken, quinoa, miso paste, vegetables",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#4F5A45",
       "modifierIds": [],
       "customizeIds": [],
       "badges": ["new"]
@@ -163,7 +163,7 @@
       "sizes": [ { "id": "STD", "price": 15.0 } ],
       "nutrition": { "kcal": 410, "proteinG": 19.0, "fatsG": 18.5, "carbsG": 40.5 },
       "ingredients": "ham, cheese, panini bread",
-      "tileImage": null,
+      "tileImage": null, "sceneTint": "#6D5842",
       "modifierIds": [],
       "customizeIds": [],
       "badges": ["new"]

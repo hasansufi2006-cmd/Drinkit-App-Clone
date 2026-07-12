@@ -92,6 +92,15 @@ public class EmbeddedCatalogTests
     }
 
     [Fact]
+    public void Load_EveryProduct_HasSceneImageOrSceneTint()
+    {
+        var cat = EmbeddedCatalog.Load();
+        foreach (var p in cat.Products)
+            Assert.True(p.SceneImage is not null || p.SceneTint is not null,
+                $"product '{p.Id}' needs sceneImage or sceneTint for its product page");
+    }
+
+    [Fact]
     public void Load_Categories_AreLowercaseReferenceTabs()
     {
         var cat = EmbeddedCatalog.Load();

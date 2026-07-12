@@ -104,8 +104,8 @@ public partial class App : Application
         {
             var rasp = Services.Catalog.Products.First(p => p.Id == "raspberry-latte");
             var syrniki = Services.Catalog.Products.First(p => p.Id == "syrniki-jam");
-            Services.Cart.Add(rasp.Name, "M", Services.Catalog.PriceOf(rasp, "M"), Services.Catalog.DisplayImage(rasp) ?? "");
-            Services.Cart.Add(syrniki.Name, "—", Services.Catalog.PriceOf(syrniki, "M"), Services.Catalog.DisplayImage(syrniki) ?? "");
+            DrinkItClone.Core.Cart.Add(rasp.Name, "M", Services.Catalog.PriceOf(rasp, "M"), Services.Catalog.DisplayImage(rasp) ?? "");
+            DrinkItClone.Core.Cart.Add(syrniki.Name, "—", Services.Catalog.PriceOf(syrniki, "M"), Services.Catalog.DisplayImage(syrniki) ?? "");
         }
 
         Host = string.IsNullOrEmpty(startRoute)
@@ -211,10 +211,10 @@ public partial class App : Application
         await Go("Customize");
         var walkProduct = Services.Catalog.Products.First(p => p.Id == "raspberry-latte");
         var walkPrice = Services.Catalog.PriceOf(walkProduct, "M") + Services.Catalog.Modifier("vanilla").Price;
-        Services.Cart.Add($"{walkProduct.Name} (custom)", "M", walkPrice, Services.Catalog.DisplayImage(walkProduct) ?? "");
-        Services.Flow.Log("autowalk", "cart", "add", $"total={Services.Cart.Total:0.0#}");
-        await Go("CartPage", $"items={Services.Cart.Count}");
-        Services.Cart.Clear();
+        DrinkItClone.Core.Cart.Add($"{walkProduct.Name} (custom)", "M", walkPrice, Services.Catalog.DisplayImage(walkProduct) ?? "");
+        Services.Flow.Log("autowalk", "cart", "add", $"total={DrinkItClone.Core.Cart.Total:0.0#}");
+        await Go("CartPage", $"items={DrinkItClone.Core.Cart.Count}");
+        DrinkItClone.Core.Cart.Clear();
         Services.Flow.Log("autowalk", "cart", "pay+clear");
         await Go("OrderStatus");
         await Go("Stores");
