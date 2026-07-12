@@ -6,7 +6,7 @@
     "note": "Suite C, ground floor. Free entrance",
     "prepMinutes": 5
   },
-  "categories": ["Coffee", "Not coffee", "Food", "Desserts"],
+  "categories": ["coffee", "not coffee", "food", "desserts"],
   "modifiers": [
     { "id": "raspberry-topping",     "name": "Raspberry topping",  "price": 0.5,  "icon": "drinkit_ic_raspberry.png",  "tint": "#A56C6B" },
     { "id": "cheese-foam",           "name": "Cheese foam",        "price": 0.6,  "icon": "drinkit_ic_cheesefoam.png", "tint": "#92474D" },
@@ -25,7 +25,7 @@
   "products": [
     {
       "id": "raspberry-latte", "name": "Raspberry Latte with Cheese Foam", "kind": "drink",
-      "categories": ["Coffee"],
+      "categories": ["coffee"],
       "sizes": [ { "id": "M", "ml": 350, "price": 17.5 }, { "id": "L", "ml": 450, "price": 21.0 } ],
       "nutrition": { "caffeineMg": 100, "kcal": 395, "proteinG": 11.1, "fatsG": 27.4, "carbsG": 22.7 },
       "ingredients": "milk, espresso, raspberry puree, cheese foam",
@@ -35,7 +35,7 @@
     },
     {
       "id": "iced-latte", "name": "Iced Latte", "kind": "drink",
-      "categories": ["Coffee"],
+      "categories": ["coffee"],
       "sizes": [ { "id": "M", "ml": 350, "price": 14.0 }, { "id": "L", "ml": 450, "price": 16.5 } ],
       "nutrition": { "caffeineMg": 120, "kcal": 180, "proteinG": 8.2, "fatsG": 9.5, "carbsG": 14.0 },
       "ingredients": "milk, espresso, ice",
@@ -45,7 +45,7 @@
     },
     {
       "id": "espresso-drinkit", "name": "Espresso Drinkit", "kind": "drink",
-      "categories": ["Coffee"],
+      "categories": ["coffee"],
       "sizes": [ { "id": "M", "ml": 60, "price": 8.0 }, { "id": "L", "ml": 90, "price": 9.5 } ],
       "nutrition": { "caffeineMg": 180, "kcal": 25, "proteinG": 1.5, "fatsG": 0.5, "carbsG": 3.0 },
       "ingredients": "double espresso",
@@ -55,7 +55,7 @@
     },
     {
       "id": "cheese-foam-latte", "name": "Cheese Foam Latte", "kind": "drink",
-      "categories": ["Coffee"],
+      "categories": ["coffee"],
       "sizes": [ { "id": "M", "ml": 350, "price": 16.0 }, { "id": "L", "ml": 450, "price": 19.0 } ],
       "nutrition": { "caffeineMg": 110, "kcal": 320, "proteinG": 9.8, "fatsG": 18.2, "carbsG": 26.4 },
       "ingredients": "milk, espresso, cheese foam",
@@ -65,7 +65,7 @@
     },
     {
       "id": "seeded-sandwich", "name": "Seeded Sandwich", "kind": "food",
-      "categories": ["Food"],
+      "categories": ["food"],
       "sizes": [ { "id": "STD", "price": 12.5 } ],
       "nutrition": { "kcal": 420, "proteinG": 18.5, "fatsG": 22.0, "carbsG": 38.0 },
       "ingredients": "seeded bread, cream cheese, berry jam, cured meat",
@@ -75,7 +75,7 @@
     },
     {
       "id": "syrniki-jam", "name": "Syrniki with Jam", "kind": "food",
-      "categories": ["Desserts"],
+      "categories": ["desserts"],
       "sizes": [ { "id": "STD", "price": 9.0 } ],
       "nutrition": { "kcal": 350, "proteinG": 16.0, "fatsG": 14.5, "carbsG": 39.0 },
       "ingredients": "cottage cheese, flour, strawberry jam",
@@ -85,7 +85,7 @@
     },
     {
       "id": "matcha-latte-raspberry", "name": "Matcha Latte with Raspberry", "kind": "drink",
-      "categories": ["Not coffee"],
+      "categories": ["not coffee"],
       "sizes": [ { "id": "M", "ml": 350, "price": 15.5 }, { "id": "L", "ml": 450, "price": 18.5 } ],
       "nutrition": { "caffeineMg": 60, "kcal": 280, "proteinG": 9.0, "fatsG": 12.5, "carbsG": 31.0 },
       "ingredients": "milk, matcha, raspberry puree",
@@ -96,7 +96,7 @@
     },
     {
       "id": "babyccino", "name": "Babyccino", "kind": "drink",
-      "categories": ["Not coffee"],
+      "categories": ["not coffee"],
       "sizes": [ { "id": "M", "ml": 200, "price": 6.0 } ],
       "nutrition": { "kcal": 90, "proteinG": 4.5, "fatsG": 5.0, "carbsG": 7.5 },
       "ingredients": "steamed milk, marshmallows",
@@ -107,7 +107,7 @@
     },
     {
       "id": "tea-tonic-spiced-orange", "name": "Spiced Orange Tea-Tonic", "kind": "drink",
-      "categories": ["Not coffee"],
+      "categories": ["not coffee"],
       "sizes": [ { "id": "M", "ml": 350, "price": 14.5 }, { "id": "L", "ml": 450, "price": 17.0 } ],
       "nutrition": { "caffeineMg": 40, "kcal": 120, "proteinG": 0.5, "fatsG": 0.0, "carbsG": 29.0 },
       "ingredients": "black tea, tonic, orange, spices",
@@ -118,7 +118,7 @@
     },
     {
       "id": "drip-box-ethiopia", "name": "Drip-Box Ethiopia Chelchele", "kind": "drink",
-      "categories": ["Coffee"],
+      "categories": ["coffee"],
       "sizes": [ { "id": "M", "ml": 250, "price": 20.5 } ],
       "nutrition": { "caffeineMg": 210, "kcal": 5, "proteinG": 0.5, "fatsG": 0.0, "carbsG": 1.0 },
       "ingredients": "single-origin filter coffee",
@@ -128,7 +128,7 @@
     },
     {
       "id": "classic-croissant", "name": "Classic Croissant", "kind": "food",
-      "categories": ["Desserts"],
+      "categories": ["desserts"],
       "sizes": [ { "id": "STD", "price": 8.5 } ],
       "nutrition": { "kcal": 310, "proteinG": 6.5, "fatsG": 17.0, "carbsG": 32.5 },
       "ingredients": "butter croissant",
@@ -138,7 +138,7 @@
     },
     {
       "id": "three-cheese-sandwich", "name": "Three Cheese Sandwich with Pastrami", "kind": "food",
-      "categories": ["Food"],
+      "categories": ["food"],
       "sizes": [ { "id": "STD", "price": 14.0 } ],
       "nutrition": { "kcal": 450, "proteinG": 21.0, "fatsG": 24.0, "carbsG": 36.0 },
       "ingredients": "three cheeses, pastrami, grain bread",
@@ -148,7 +148,7 @@
     },
     {
       "id": "chicken-quinoa-bowl", "name": "Bowl with Chicken, Quinoa, and Miso Paste", "kind": "food",
-      "categories": ["Food"],
+      "categories": ["food"],
       "sizes": [ { "id": "STD", "price": 14.5 } ],
       "nutrition": { "kcal": 395, "proteinG": 24.0, "fatsG": 14.5, "carbsG": 41.0 },
       "ingredients": "chicken, quinoa, miso paste, vegetables",
@@ -159,7 +159,7 @@
     },
     {
       "id": "panini-ham-cheese", "name": "Panini with Ham and Cheese", "kind": "food",
-      "categories": ["Food"],
+      "categories": ["food"],
       "sizes": [ { "id": "STD", "price": 15.0 } ],
       "nutrition": { "kcal": 410, "proteinG": 19.0, "fatsG": 18.5, "carbsG": 40.5 },
       "ingredients": "ham, cheese, panini bread",
@@ -169,5 +169,21 @@
       "badges": ["new"]
     }
   ],
-  "orderStatus": { "barista": "Barista Maria", "points": 120 }
+  "orderStatus": { "barista": "Barista Maria", "points": 120 },
+  "hero": { "title": "Warming you up", "linkText": "More", "image": "drinkit_backdrop.png" },
+  "promos": [
+    { "id": "friend-drink", "title": "Any drink for 1 for an invited friend", "cta": "Apply", "image": "drinkit_hearthands.png", "tint": "#E4E9F7" },
+    { "id": "first-food",   "title": "We gift any portion of food for 1",     "cta": "Apply", "image": "drinkit_food_sandwich.png", "tint": "#F3EFEA" }
+  ],
+  "loyalty": { "title": "kitbox with gifts", "daysLeft": 29, "remaining": 23.96, "target": 50 },
+  "gift": { "title": "pay it forward", "cardTitle": "Gift for a friend", "subtitle": "A nice surprise for someone close", "cta": "Give a gift", "image": "drinkit_hero.png" },
+  "feed": [
+    { "type": "promos", "title": "promos" },
+    { "type": "loyalty" },
+    { "type": "productCarousel", "title": "Dasha, want your usual?", "productIds": ["matcha-latte-raspberry", "syrniki-jam", "iced-latte", "classic-croissant"] },
+    { "type": "gift" },
+    { "type": "productCarousel", "title": "order again", "productIds": ["babyccino", "classic-croissant", "three-cheese-sandwich"] },
+    { "type": "compactList", "title": "worth a shot", "productIds": ["drip-box-ethiopia", "tea-tonic-spiced-orange"] },
+    { "type": "bigCards", "title": "new for you", "productIds": ["chicken-quinoa-bowl", "panini-ham-cheese"] }
+  ]
 }

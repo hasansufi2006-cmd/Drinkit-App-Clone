@@ -68,4 +68,33 @@ public class EmbeddedCatalogTests
         foreach (var p in cat.Products.Where(p => p.Kind == "drink"))
             Assert.True(p.Nutrition is not null, $"drink '{p.Id}' is missing nutrition");
     }
+
+    [Fact]
+    public void Load_Feed_MatchesReferenceSectionOrder()
+    {
+        var cat = EmbeddedCatalog.Load();
+        Assert.Equal(
+            ["promos", "loyalty", "productCarousel", "gift", "productCarousel", "compactList", "bigCards"],
+            cat.Feed.Select(s => s.Type).ToArray());
+        Assert.NotNull(cat.Hero);
+        Assert.Equal(2, cat.Promos.Count);
+        Assert.NotNull(cat.Loyalty);
+        Assert.NotNull(cat.Gift);
+    }
+
+    [Fact]
+    public void Load_OrderAgainSection_ContainsAnUnavailableProduct()
+    {
+        var cat = EmbeddedCatalog.Load();
+        var orderAgain = cat.Feed.First(s => s.Type == "productCarousel" && s.Title == "order again");
+        var byId = cat.Products.ToDictionary(p => p.Id);
+        Assert.Contains(orderAgain.ProductIds, id => !byId[id].Available);
+    }
+
+    [Fact]
+    public void Load_Categories_AreLowercaseReferenceTabs()
+    {
+        var cat = EmbeddedCatalog.Load();
+        Assert.Equal(["coffee", "not coffee", "food", "desserts"], cat.Categories);
+    }
 }
