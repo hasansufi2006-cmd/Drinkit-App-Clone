@@ -37,23 +37,23 @@
           <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0" HorizontalAlignment="Center" Spacing="1">
-          <TextBlock Text="100 mg" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+          <TextBlock x:Name="NutCaffeine" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
           <TextBlock Text="caffeine" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
         </StackPanel>
         <StackPanel Grid.Column="1" HorizontalAlignment="Center" Spacing="1">
-          <TextBlock Text="395 kcal" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+          <TextBlock x:Name="NutKcal" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
           <TextBlock Text="energy" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
         </StackPanel>
         <StackPanel Grid.Column="2" HorizontalAlignment="Center" Spacing="1">
-          <TextBlock Text="11.1 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+          <TextBlock x:Name="NutProtein" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
           <TextBlock Text="protein" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
         </StackPanel>
         <StackPanel Grid.Column="3" HorizontalAlignment="Center" Spacing="1">
-          <TextBlock Text="27.4 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+          <TextBlock x:Name="NutFats" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
           <TextBlock Text="fats" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
         </StackPanel>
         <StackPanel Grid.Column="4" HorizontalAlignment="Center" Spacing="1">
-          <TextBlock Text="22.7 g" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
+          <TextBlock x:Name="NutCarbs" Foreground="White" FontSize="14" HorizontalAlignment="Center" />
           <TextBlock Text="carbs" Foreground="#96FFFFFF" FontSize="11" HorizontalAlignment="Center" />
         </StackPanel>
       </Grid>
@@ -85,7 +85,7 @@
             <Border Width="58" Height="58" CornerRadius="29" Background="White">
               <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="M" Foreground="#1E1E1E" FontSize="18" FontWeight="SemiBold" TextAlignment="Center" />
-                <TextBlock Text="350 ml" Foreground="#1E1E1E" FontSize="9" TextAlignment="Center" />
+                <TextBlock x:Name="SizeMSub" Foreground="#1E1E1E" FontSize="9" TextAlignment="Center" />
               </StackPanel>
             </Border>
             <TextBlock Text="L" Foreground="White" FontSize="18" VerticalAlignment="Center" />
@@ -94,7 +94,7 @@
         <Border Grid.Column="1" Height="52" CornerRadius="26" Background="#1F47D7" Margin="16,0,0,0"
                 VerticalAlignment="Center" Tapped="OnAddTapped">
           <TextBlock x:Name="AddPriceText" Foreground="White" FontSize="22" FontWeight="SemiBold"
-                     HorizontalAlignment="Center" VerticalAlignment="Center" Text="+ 17.5" />
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Border>
       </Grid>
     </Grid>

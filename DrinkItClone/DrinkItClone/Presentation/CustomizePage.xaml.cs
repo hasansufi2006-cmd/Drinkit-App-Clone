@@ -1,3 +1,4 @@
+using DrinkItClone.Core;
 using DrinkItClone.Services;
 using Microsoft.UI;
 using Microsoft.UI.Xaml.Input;
@@ -8,29 +9,29 @@ namespace DrinkItClone.Presentation;
 
 public sealed partial class CustomizePage : Page
 {
-    private sealed record Ingredient(string Name, decimal Price, string? Icon);
+    private IReadOnlyList<ModifierDef> Options =>
+        Catalog.Selected.CustomizeIds.Select(Catalog.Modifier).ToList();
 
-    private static readonly Ingredient[] Ingredients =
-    [
-        new("Raspberry", 0.15m, "drinkit_ic_raspberry.png"),
-        new("Vanilla", 2.15m, "drinkit_ic_vanilla.png"),
-        new("Coconut", 2.15m, "drinkit_ic_coconut.png"),
-        new("Chestnut", 2.15m, "drinkit_ic_chestnut.png"),
-        new("Pistachio", 2.15m, "drinkit_ic_pistachio.png"),
-        new("Caramel", 2.15m, "drinkit_ic_caramel.png"),
-        new("Toppings", 0m, null),
-        new("Vanilla Syrup", 0.15m, "drinkit_ic_vanillasyrup.png"),
-        new("Gingerbread", 0.15m, null),
-    ];
+    private decimal BasePrice => Catalog.PriceOf(Catalog.Selected, "M");
 
-    private const decimal BasePrice = 17.5m;
-    private readonly Dictionary<string, int> _selection = new() { ["Vanilla"] = 1 };
+    private readonly Dictionary<string, int> _selection = new();
 
     public CustomizePage()
     {
         this.InitializeComponent();
         Loaded += (_, _) =>
         {
+            if (_selection.Count == 0 && Catalog.Selected.CustomizeIds.Contains("vanilla"))
+            {
+                _selection["vanilla"] = 1;
+            }
+            var n = Catalog.Selected.Nutrition;
+            NutCaffeine.Text = n?.CaffeineMg is int mg ? $"{mg} mg" : "—";
+            NutKcal.Text = n is null ? "—" : $"{n.Kcal} kcal";
+            NutProtein.Text = n is null ? "—" : $"{n.ProteinG:0.0} g";
+            NutFats.Text = n is null ? "—" : $"{n.FatsG:0.0} g";
+            NutCarbs.Text = n is null ? "—" : $"{n.CarbsG:0.0} g";
+            SizeMSub.Text = Catalog.SizeOf(Catalog.Selected, "M").Ml is int ml ? $"{ml} ml" : "";
             BuildGrid();
             Ui.AnimateEntrance((FrameworkElement)Content);
             Flow.Log(nameof(CustomizePage), "page", "loaded");
@@ -38,14 +39,15 @@ public sealed partial class CustomizePage : Page
     }
 
     private decimal CurrentPrice =>
-        BasePrice + _selection.Sum(kv => Ingredients.First(i => i.Name == kv.Key).Price * kv.Value);
+        BasePrice + _selection.Sum(kv => Catalog.Modifier(kv.Key).Price * kv.Value);
 
     private void BuildGrid()
     {
         IngredientGrid.Children.Clear();
-        for (var i = 0; i < Ingredients.Length; i++)
+        var options = Options;
+        for (var i = 0; i < options.Count; i++)
         {
-            var card = BuildCard(Ingredients[i], lastRow: i / 3 == 2);
+            var card = BuildCard(options[i], lastRow: i / 3 == (options.Count - 1) / 3);
             Grid.SetRow(card, i / 3);
             Grid.SetColumn(card, i % 3);
             IngredientGrid.Children.Add(card);
@@ -53,9 +55,9 @@ public sealed partial class CustomizePage : Page
         AddPriceText.Text = $"+ {CurrentPrice:0.0#}";
     }
 
-    private Border BuildCard(Ingredient ing, bool lastRow)
+    private Border BuildCard(ModifierDef ing, bool lastRow)
     {
-        var selected = _selection.ContainsKey(ing.Name);
+        var selected = _selection.ContainsKey(ing.Id);
         var fg = new SolidColorBrush(selected ? Color.FromArgb(255, 30, 30, 30) : Colors.White);
         var fgDim = new SolidColorBrush(selected ? Color.FromArgb(150, 30, 30, 30) : Color.FromArgb(170, 255, 255, 255));
 
@@ -103,13 +105,13 @@ public sealed partial class CustomizePage : Page
                 HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0),
             };
             var minus = MakeStepButton("−");
-            minus.Tapped += (_, e) => { e.Handled = true; Step(ing.Name, -1); };
+            minus.Tapped += (_, e) => { e.Handled = true; Step(ing.Id, -1); };
             var plus = MakeStepButton("+");
-            plus.Tapped += (_, e) => { e.Handled = true; Step(ing.Name, +1); };
+            plus.Tapped += (_, e) => { e.Handled = true; Step(ing.Id, +1); };
             stepper.Children.Add(minus);
             stepper.Children.Add(new TextBlock
             {
-                Text = _selection[ing.Name].ToString(), FontSize = 15,
+                Text = _selection[ing.Id].ToString(), FontSize = 15,
                 VerticalAlignment = VerticalAlignment.Center, Foreground = fg,
             });
             stepper.Children.Add(plus);
@@ -132,7 +134,7 @@ public sealed partial class CustomizePage : Page
                 : new SolidColorBrush(Color.FromArgb(66, 255, 255, 255)),
             Child = panel,
         };
-        card.Tapped += (_, _) => Toggle(ing.Name);
+        card.Tapped += (_, _) => Toggle(ing.Id);
         return card;
     }
 
@@ -147,20 +149,20 @@ public sealed partial class CustomizePage : Page
         },
     };
 
-    private void Toggle(string name)
+    private void Toggle(string id)
     {
-        if (!_selection.Remove(name)) _selection[name] = 1;
-        Flow.Log(nameof(CustomizePage), $"card:{name}", "toggle",
-            $"selected={_selection.ContainsKey(name)} price={CurrentPrice:0.0#}");
+        if (!_selection.Remove(id)) _selection[id] = 1;
+        Flow.Log(nameof(CustomizePage), $"card:{id}", "toggle",
+            $"selected={_selection.ContainsKey(id)} price={CurrentPrice:0.0#}");
         BuildGrid();
     }
 
-    private void Step(string name, int delta)
+    private void Step(string id, int delta)
     {
-        var q = _selection.GetValueOrDefault(name) + delta;
-        if (q <= 0) _selection.Remove(name);
-        else _selection[name] = q;
-        Flow.Log(nameof(CustomizePage), $"stepper:{name}", delta > 0 ? "increment" : "decrement",
+        var q = _selection.GetValueOrDefault(id) + delta;
+        if (q <= 0) _selection.Remove(id);
+        else _selection[id] = q;
+        Flow.Log(nameof(CustomizePage), $"stepper:{id}", delta > 0 ? "increment" : "decrement",
             $"qty={q} price={CurrentPrice:0.0#}");
         BuildGrid();
     }
@@ -176,7 +178,8 @@ public sealed partial class CustomizePage : Page
 
     private void OnAddTapped(object sender, TappedRoutedEventArgs e)
     {
-        Cart.Add("Raspberry Latte (custom)", "M", CurrentPrice, "drinkit_hero.png");
+        var p = Catalog.Selected;
+        Cart.Add($"{p.Name} (custom)", "M", CurrentPrice, Catalog.DisplayImage(p) ?? "");
         Flow.Log(nameof(CustomizePage), "add-pill", "add-to-cart", $"price={CurrentPrice:0.0#} cartTotal={Cart.Total:0.0#}");
         Flow.Navigate(this, "add-pill", "CartPage");
     }
